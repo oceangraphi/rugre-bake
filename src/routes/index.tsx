@@ -39,9 +39,9 @@ const SERVICES = [
 ];
 
 const LOCATIONS = [
-  { name: "The Main Oven — Flagship", address: "142 Rue de Grain, Downtown", hours: "Mon–Sun · 06:00 – 19:00" },
-  { name: "North Harbour Workshop", address: "88 Waterfront Drive, North", hours: "Mon–Fri · 07:00 – 17:00" },
-  { name: "Mill District Counter", address: "12 Old Mill Lane, Westside", hours: "Tue–Sun · 07:30 – 16:00" },
+  { name: "The Main Oven — Flagship", address: "142 N1 Highway, Musina CBD", hours: "Mon–Sun · 06:00 – 19:00" },
+  { name: "North Workshop", address: "88 R525 Road, Nancefield", hours: "Mon–Fri · 07:00 – 17:00" },
+  { name: "Westside Counter", address: "12 Baobab Street, Musina West", hours: "Tue–Sun · 07:30 – 16:00" },
 ];
 
 const TESTIMONIALS = [
@@ -261,7 +261,7 @@ function Index() {
               <div className="aspect-[4/5] lg:aspect-auto lg:h-full min-h-[500px] border border-foreground overflow-hidden bg-muted">
                 <iframe
                   title="Rugre Bakery locations map"
-                  src="https://www.openstreetmap.org/export/embed.html?bbox=2.2945%2C48.8466%2C2.3735%2C48.8736&amp;layer=mapnik"
+                  src="https://www.openstreetmap.org/export/embed.html?bbox=30.00%2C-22.37%2C30.08%2C-22.30&amp;layer=mapnik"
                   className="w-full h-full grayscale contrast-125"
                   loading="lazy"
                 />
