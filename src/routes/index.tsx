@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { ContactSection } from "@/components/ContactSection";
 import heroLoaf from "@/assets/hero-loaf.jpg";
 import productBread from "@/assets/product-bread.jpg";
 import productPastries from "@/assets/product-pastries.jpg";
@@ -287,6 +288,8 @@ function Index() {
           </a>
         </div>
       </section>
+
+      <ContactSection />
 
       <SiteFooter />
     </div>
