@@ -4,7 +4,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { ContactSection } from "@/components/ContactSection";
 import heroLoaf from "@/assets/hero-loaf.jpg";
 import productBread from "@/assets/product-bread.jpg";
-import productPastries from "@/assets/product-pastries.jpg";
+import productPastries from "@/assets/IMG_3538.jpeg";
 import productMilk from "@/assets/product-milk.jpg";
 import productSandwich from "@/assets/product-sandwich.jpg";
 import productJuice from "@/assets/product-juice.jpg";
