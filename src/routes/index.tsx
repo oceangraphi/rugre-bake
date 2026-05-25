@@ -289,6 +289,8 @@ function Index() {
         </div>
       </section>
 
+      <ContactSection />
+
       <SiteFooter />
     </div>
   );
