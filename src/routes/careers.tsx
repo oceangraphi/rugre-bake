@@ -39,7 +39,7 @@ const ROLES = [
         responsibilities: [
           "Implement food safety policies",
           "Manage inspections and certifications",
-          "Ensure compliance with FDA and local regulations",
+          "Ensure compliance with APQA and local regulations",
           "Handle recalls or contamination investigations",
           "Train staff on safety procedures",
         ],
