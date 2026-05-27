@@ -11,6 +11,7 @@ export function SiteHeader() {
           <a href="/#products" className="hover:opacity-60 transition-opacity">Products</a>
           <a href="/#services" className="hover:opacity-60 transition-opacity">Services</a>
           <a href="/#locations" className="hover:opacity-60 transition-opacity">Locations</a>
+          <Link to="/careers" className="hover:opacity-60 transition-opacity">Careers</Link>
         </nav>
         <a
           href="/#order"
