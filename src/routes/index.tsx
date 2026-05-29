@@ -7,7 +7,7 @@ import productBread from "@/assets/product-bread.jpg";
 import productPastries from "@/assets/IMG_3538.jpeg";
 import productMilk from "@/assets/product-milk.jpg";
 import productSandwich from "@/assets/product-sandwich.jpg";
-import productJuice from "@/assets/product-juice.jpg";
+import productJuice from "@/assets/rugre-juice-lineup.jpg";
 import productCoffee from "@/assets/product-coffee.jpg";
 
 export const Route = createFileRoute("/")({
