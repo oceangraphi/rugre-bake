@@ -30,7 +30,7 @@ const PRODUCTS = [
   { name: "Organic Milk", price: "$6.50", img: productMilk, blurb: "Raw, unhomogenized grass-fed milk from local pastures." },
   { name: "Artisan Sandwiches", price: "$12.00", img: productSandwich, blurb: "Heritage charcuterie and crisp greens on fresh baguette." },
   { name: "Fresh Pressed Juice", price: "$8.00", img: productJuice, blurb: "Cold-pressed ginger, turmeric, citrus and local orchard apples." },
-  { name: "Teas & Coffees", price: "$4.00", img: productCoffee, blurb: "Direct-trade beans roasted in-house. Loose-leaf rituals." },
+  { name: "Teas & Coffees", price: "$12.00", img: productCoffee, blurb: "Direct-trade beans roasted in-house. Loose-leaf rituals." },
 ];
 
 const SERVICES = [
