@@ -25,7 +25,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const PRODUCTS = [
+const PRODUCTS: Array<{ name: string; price: string; img: string; blurb: string }> = [
   { name: "Organic Farm Bread", price: "$9.00", img: productBread, blurb: "Ancient grains, 36-hour ferment, thick blistered crust." },
   { name: "Morning Pastries", price: "From $5", img: productPastries, blurb: "Cultured butter laminations, seasonal fruit, hand-folded at 4am." },
   { name: "Organic Milk", price: "$6.50", img: productMilk, blurb: "Raw, unhomogenized grass-fed milk from local pastures." },
@@ -35,19 +35,19 @@ const PRODUCTS = [
   { name: "Teas & Coffees", price: "$14.00", img: productCoffee, blurb: "Direct-trade beans roasted in-house. Loose-leaf rituals." },
 ];
 
-const SERVICES = [
+const SERVICES: Array<{ tag: string; title: string; body: string }> = [
   { tag: "01 / Order Ahead", title: "Online Ordering", body: "Reserve our special batch loaves up to 48 hours in advance. Real-time stock updates from the oven." },
   { tag: "02 / At Your Door", title: "Home Delivery", body: "Sourdough and fresh milk delivered before sunrise. Currently serving the metro area, six days a week." },
   { tag: "03 / Click & Collect", title: "Drive-Thru Lane", body: "Pull in, pick up. Your warm bag is ready in the dedicated lane — no leaving the car required." },
 ];
 
-const LOCATIONS = [
+const LOCATIONS: Array<{ name: string; address: string; hours: string }> = [
   { name: "The Main Oven — Flagship", address: "142 N1 Highway, Musina CBD", hours: "Mon–Sun · 06:00 – 19:00" },
   { name: "North Workshop", address: "88 R525 Road, Nancefield", hours: "Mon–Fri · 07:00 – 17:00" },
   { name: "Westside Counter", address: "12 Baobab Street, Musina West", hours: "Tue–Sun · 07:30 – 16:00" },
 ];
 
-const TESTIMONIALS = [
+const TESTIMONIALS: Array<{ q: string; who: string }> = [
   { q: "The crust on the country loaf is something I'd walk across the city for. You can taste the time.", who: "Léa M., regular since 2019" },
   { q: "We do the school run via the drive-thru every Friday. The kids ask for the almond croissants by name.", who: "The Okafor family" },
   { q: "Their raw milk and morning sourdough have replaced three trips to three different shops.", who: "Daniel R., neighbor" },
@@ -87,7 +87,7 @@ function Index() {
               </a>
               <a
                 href="#locations"
-                className="inline-flex items-center gap-3 border border-foreground px-7 py-4 text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-foreground hover:text-background transition-[...]
+                className="inline-flex items-center gap-3 border border-foreground px-7 py-4 text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-foreground hover:text-background transition-colors"
               >
                 Find a Counter
               </a>
