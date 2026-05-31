@@ -9,6 +9,7 @@ import productMilk from "@/assets/IMG_3540.jpeg";
 import productSandwich from "@/assets/product-sandwich.jpg";
 import productJuice from "@/assets/IMG_3541.jpeg";
 import productCoffee from "@/assets/rugre-coffee-tea.jpg";
+import productYogurt from "@/assets/rugre-yogurts.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -28,6 +29,7 @@ const PRODUCTS = [
   { name: "Organic Farm Bread", price: "$9.00", img: productBread, blurb: "Ancient grains, 36-hour ferment, thick blistered crust." },
   { name: "Morning Pastries", price: "From $5", img: productPastries, blurb: "Cultured butter laminations, seasonal fruit, hand-folded at 4am." },
   { name: "Organic Milk", price: "$6.50", img: productMilk, blurb: "Raw, unhomogenized grass-fed milk from local pastures." },
+  { name: "Artisanal Yogurts", price: "$8.00", img: productYogurt, blurb: "Small-batch cultured yogurts in vanilla bean, wild berry and honey oat." },
   { name: "Artisan Sandwiches", price: "$12.00", img: productSandwich, blurb: "Heritage charcuterie and crisp greens on fresh baguette." },
   { name: "Fresh Pressed Juice", price: "$8.00", img: productJuice, blurb: "Cold-pressed ginger, turmeric, citrus and local orchard apples." },
   { name: "Teas & Coffees", price: "$14.00", img: productCoffee, blurb: "Direct-trade beans roasted in-house. Loose-leaf rituals." },
