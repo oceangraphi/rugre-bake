@@ -575,9 +575,9 @@ function CareersPage() {
                   <option value="142 Bulawayo Road, Chinhoyi CBD">142 Bulawayo Road, Chinhoyi CBD</option>
                   <option value="88 Hunyani Street, Chinhoyi">88 Hunyani Street, Chinhoyi</option>
                   <option value="12 Chegutu Road, Chinhoyi West">12 Chegutu Road, Chinhoyi West</option>
-                  <option value="Mandara Mall">Mandara Mall</option>
-                  <option value="Kwashava">Kwashava</option>
-                  <option value="Karoi Gardens">Karoi Gardens</option>
+                  <option value="Mandara Mall">Outer Chinhoyi — Mandara Mall</option>
+                  <option value="Kwashava">Chinhoyi — Kwashava</option>
+                  <option value="Karoi Gardens">Outer Chinhoyi — Karoi Gardens</option>
                 </select>
                 {errors.location && (
                   <p className="text-xs text-destructive mt-2">{errors.location}</p>
