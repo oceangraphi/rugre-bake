@@ -90,9 +90,10 @@ export const Route = createFileRoute("/api/submit")({
           captchaToken = "",
         } = data as Record<string, string>;
 
-        // --- IP rate limiting: one submission per 24 hours ---
+        // --- IP rate limiting: one contact message per IP per 24 hours ---
+        // (orders and careers are not rate-limited)
         const ip = getClientIp(request);
-        if (isRateLimited(ip)) {
+        if (type === "contact" && isRateLimited(ip)) {
           return Response.json(
             { error: "You've already sent a message today. Please try again tomorrow." },
             { status: 429 },

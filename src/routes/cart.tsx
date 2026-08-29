@@ -64,6 +64,7 @@ function CartPage() {
       }
       setPlaced(true);
       clear();
+      setForm({ name: "", email: "", phone: "", collection: "Chinhoyi CBD — Flagship", notes: "" });
       toast.success("Order placed! We'll confirm by email shortly.");
       setTimeout(() => setShowCaptcha(false), 800);
     } catch (err) {
