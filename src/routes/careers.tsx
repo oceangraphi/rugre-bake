@@ -186,6 +186,50 @@ const ROLES = [
       },
     ],
   },
+  {
+    group: "People & Operations",
+    items: [
+      {
+        title: "Bakery Shift Supervisor",
+        summary:
+          "Leads a production shift, managing bakers and ensuring output meets quality and timing targets.",
+        responsibilities: [
+          "Coordinate daily baking schedules",
+          "Supervise and support bakery staff on shift",
+          "Monitor dough preparation and oven performance",
+          "Ensure products meet quality and quantity targets",
+          "Maintain a safe and clean production floor",
+        ],
+        skills: ["Team Leadership", "Production Planning", "Food Safety", "Time Management"],
+      },
+      {
+        title: "Sustainability & Sourcing Coordinator",
+        summary:
+          "Tracks local ingredient sourcing, waste reduction, and environmental compliance across the supply chain.",
+        responsibilities: [
+          "Identify and vet local ingredient suppliers",
+          "Track and reduce production waste",
+          "Monitor environmental compliance and reporting",
+          "Coordinate sustainability initiatives with farms and vendors",
+          "Prepare sustainability performance reports",
+        ],
+        skills: ["Sustainability Reporting", "Supplier Relations", "Environmental Compliance", "Data Analysis"],
+      },
+      {
+        title: "Customer Experience Lead",
+        summary:
+          "Owns the counter experience, handles feedback, and trains front-of-house staff across all locations.",
+        responsibilities: [
+          "Define and uphold counter service standards",
+          "Handle customer feedback and resolve complaints",
+          "Train and mentor front-of-house staff",
+          "Coordinate promotions and counter merchandising",
+          "Track customer satisfaction across locations",
+        ],
+        skills: ["Customer Service", "Staff Training", "Communication", "Problem Solving"],
+      },
+    ],
+  },
 ];
 
 const BENEFITS = [
