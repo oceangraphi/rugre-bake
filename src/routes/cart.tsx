@@ -30,7 +30,8 @@ function CartPage() {
     name: "",
     email: "",
     phone: "",
-    collection: "Chinhoyi CBD — Flagship",
+    collection: "Torwa Road",
+    collectionTime: "",
     notes: "",
   });
 
@@ -52,6 +53,7 @@ function CartPage() {
           email: form.email,
           phone: form.phone,
           collection: form.collection,
+          collectionTime: form.collectionTime,
           notes: form.notes,
           items: itemsList,
           total: formatPrice(total),
@@ -64,7 +66,7 @@ function CartPage() {
       }
       setPlaced(true);
       clear();
-      setForm({ name: "", email: "", phone: "", collection: "Chinhoyi CBD — Flagship", notes: "" });
+      setForm({ name: "", email: "", phone: "", collection: "Torwa Road", collectionTime: "", notes: "" });
       toast.success("Order placed! We'll confirm by email shortly.");
       setTimeout(() => setShowCaptcha(false), 800);
     } catch (err) {
@@ -313,11 +315,27 @@ function CartPage() {
                       onChange={(e) => setForm({ ...form, collection: e.target.value })}
                       className="w-full bg-transparent border-b border-foreground py-3 text-base focus:outline-none focus:border-b-2"
                     >
-                      <option>Chinhoyi CBD — Flagship</option>
-                      <option>Chinhoyi — North Workshop</option>
-                      <option>Chinhoyi West — Westside Counter</option>
+                      <option>Torwa Road</option>
+                      <option>Mandara Park</option>
+                      <option>Kwashava</option>
                       <option>Home Delivery</option>
                     </select>
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="collectionTime"
+                      className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
+                    >
+                      Collection Time
+                    </label>
+                    <input
+                      id="collectionTime"
+                      type="time"
+                      required
+                      value={form.collectionTime}
+                      onChange={(e) => setForm({ ...form, collectionTime: e.target.value })}
+                      className="w-full bg-transparent border-b border-foreground py-3 text-base focus:outline-none focus:border-b-2"
+                    />
                   </div>
                   <div>
                     <label
