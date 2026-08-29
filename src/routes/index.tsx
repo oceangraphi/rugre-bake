@@ -47,17 +47,17 @@ const SERVICES: Array<{ tag: string; title: string; body: string }> = [
 const LOCATIONS: Array<{ name: string; address: string; hours: string }> = [
   {
     name: "The Main Oven — Flagship",
-    address: "142 Bulawayo Road, Chinhoyi CBD",
+    address: "Torwa Road",
     hours: "Mon–Sun · 06:00 – 19:00",
   },
   {
     name: "North Workshop",
-    address: "88 Hunyani Street, Chinhoyi",
+    address: "Mandara Park",
     hours: "Mon–Fri · 07:00 – 17:00",
   },
   {
     name: "Westside Counter",
-    address: "12 Chegutu Road, Chinhoyi West",
+    address: "Kwashava",
     hours: "Tue–Sun · 07:30 – 16:00",
   },
 ];
