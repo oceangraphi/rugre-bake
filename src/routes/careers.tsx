@@ -578,7 +578,7 @@ function CareersPage() {
                   <option value="Karoi Gardens">Karoi Gardens</option>
                   <option value="Kadoma">Kadoma</option>
                   <option value="Kariba">Kariba</option>
-                  <option value="Chegutu Aerodrome">Chegutu Aerodrome</option>
+                  <option value="Alaska Aerodrome">Alaska Aerodrome</option>
                 </select>
                 {errors.location && (
                   <p className="text-xs text-destructive mt-2">{errors.location}</p>
