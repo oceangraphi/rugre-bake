@@ -572,12 +572,12 @@ function CareersPage() {
                   className="w-full bg-transparent border-b border-foreground py-3 text-lg focus:outline-none focus:border-b-2"
                 >
                   <option value="">Select a location…</option>
-                  <option value="Bulawayo Road, Chinhoyi">Bulawayo Road, Chinhoyi</option>
-                  <option value="Hunyani Rd, Chinhoyi Central">Hunyani Rd, Chinhoyi Central</option>
-                  <option value="Chegutu Road, Chinhoyi West">Chegutu Road, Chinhoyi West</option>
-                  <option value="Mandara Mall">Mandara Mall, Outer Chinhoyi</option>
-                  <option value="Kwashava">Kwashava, Chinhoyi</option>
-                  <option value="Karoi Gardens">Karoi Gardens, Outer Chinhoyi</option>
+                  <option value="Torwa Rd">Torwa Rd</option>
+                  <option value="Mandara Mall">Mandara Mall</option>
+                  <option value="Kwashava">Kwashava</option>
+                  <option value="Karoi Gardens">Karoi Gardens</option>
+                  <option value="Kadoma">Kadoma</option>
+                  <option value="Kariba">Kariba</option>
                 </select>
                 {errors.location && (
                   <p className="text-xs text-destructive mt-2">{errors.location}</p>
