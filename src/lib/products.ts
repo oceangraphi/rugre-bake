@@ -128,8 +128,8 @@ export const PRODUCTS: Product[] = [
   },
   {
     name: "Sugar Free Granola",
-    price: "$10.00",
-    priceValue: 10.0,
+    price: "$5.00",
+    priceValue: 5.0,
     icon: Cookie,
     blurb: "Oats, nuts and seeds baked slow until golden. No added sugar.",
   },
