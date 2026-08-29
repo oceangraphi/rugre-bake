@@ -12,6 +12,9 @@ import {
   Egg,
   EggFried,
   Soup,
+  CookingPot,
+  Pizza,
+  Cookie,
 } from "lucide-react";
 
 export type Product = {
@@ -109,6 +112,27 @@ export const PRODUCTS: Product[] = [
     priceValue: 5.0,
     icon: Soup,
     blurb: "Slow-simmered seasonal broths — served warm with a hunk of fresh bread.",
+  },
+  {
+    name: "Hand-Churned Butter",
+    price: "$8.50",
+    priceValue: 8.5,
+    icon: CookingPot,
+    blurb: "Cultured butter from grass-fed cream, hand-churned in small batches. Rich, tangy, spreadable.",
+  },
+  {
+    name: "Wood-Fired Pizza",
+    price: "From $15",
+    priceValue: 15.0,
+    icon: Pizza,
+    blurb: "Sourdough crust, farm toppings, baked in the same wood-fired oven as the bread. Friday nights.",
+  },
+  {
+    name: "Granola Clusters",
+    price: "$10.00",
+    priceValue: 10.0,
+    icon: Cookie,
+    blurb: "Oats, honey, nuts and seeds baked slow until golden. Breakfast in a handful.",
   },
 ];
 
