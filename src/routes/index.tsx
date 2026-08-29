@@ -2,14 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ContactSection } from "@/components/ContactSection";
+import { PRODUCTS } from "@/lib/products";
 import heroLoaf from "@/assets/hero-loaf.jpg";
-import productBread from "@/assets/product-bread.jpg";
-import productPastries from "@/assets/IMG_3538.jpeg";
-import productMilk from "@/assets/IMG_3540.jpeg";
-import productSandwich from "@/assets/product-sandwich.jpg";
-import productJuice from "@/assets/IMG_3541.jpeg";
-import productYogurt from "@/assets/rugre-yogurts.jpg";
-import productCoffee from "@/assets/rugre-coffee-tea.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -25,16 +19,6 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const PRODUCTS: Array<{ name: string; price: string; img: string; blurb: string }> = [
-  { name: "Organic Farm Bread", price: "$9.00", img: productBread, blurb: "Ancient grains, 36-hour ferment, thick blistered crust." },
-  { name: "Morning Pastries", price: "From $5", img: productPastries, blurb: "Cultured butter laminations, seasonal fruit, hand-folded at 4am." },
-  { name: "Organic Milk", price: "$6.50", img: productMilk, blurb: "Raw, unhomogenized grass-fed milk from local pastures." },
-  { name: "Artisan Yogurts", price: "$8.00", img: productYogurt, blurb: "Small-batch cultured yogurts in vanilla bean, wild berry, honey oat and mango passionfruit." },
-  { name: "Artisan Sandwiches", price: "$12.00", img: productSandwich, blurb: "Heritage charcuterie and crisp greens on fresh baguette." },
-  { name: "Fresh Pressed Juice", price: "$8.00", img: productJuice, blurb: "Cold-pressed ginger, turmeric, citrus and local orchard apples." },
-  { name: "Teas & Coffees", price: "$14.00", img: productCoffee, blurb: "Direct-trade beans roasted in-house. Loose-leaf rituals." },
-];
-
 const SERVICES: Array<{ tag: string; title: string; body: string }> = [
   { tag: "01 / Order Ahead", title: "Online Ordering", body: "Reserve our special batch loaves up to 48 hours in advance. Real-time stock updates from the oven." },
   { tag: "02 / At Your Door", title: "Home Delivery", body: "Sourdough and fresh milk delivered before sunrise. Currently serving the metro area, six days a week." },
@@ -42,9 +26,9 @@ const SERVICES: Array<{ tag: string; title: string; body: string }> = [
 ];
 
 const LOCATIONS: Array<{ name: string; address: string; hours: string }> = [
-  { name: "The Main Oven — Flagship", address: "142 N1 Highway, Musina CBD", hours: "Mon–Sun · 06:00 – 19:00" },
-  { name: "North Workshop", address: "88 R525 Road, Nancefield", hours: "Mon–Fri · 07:00 – 17:00" },
-  { name: "Westside Counter", address: "12 Baobab Street, Musina West", hours: "Tue–Sun · 07:30 – 16:00" },
+  { name: "The Main Oven — Flagship", address: "142 Bulawayo Road, Chinhoyi CBD", hours: "Mon–Sun · 06:00 – 19:00" },
+  { name: "North Workshop", address: "88 Hunyani Street, Chinhoyi", hours: "Mon–Fri · 07:00 – 17:00" },
+  { name: "Westside Counter", address: "12 Chegutu Road, Chinhoyi West", hours: "Tue–Sun · 07:30 – 16:00" },
 ];
 
 const TESTIMONIALS: Array<{ q: string; who: string }> = [
@@ -144,16 +128,15 @@ function Index() {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
-            {PRODUCTS.map((p, i) => (
+            {PRODUCTS.map((p, i) => {
+              const Icon = p.icon;
+              return (
               <article key={p.name} className="group hover-grow">
-                <div className="aspect-square overflow-hidden bg-muted mb-5">
-                  <img
-                    src={p.img}
-                    alt={p.name}
-                    width={800}
-                    height={800}
-                    loading="lazy"
-                    className="w-full h-full object-cover"
+                <div className="aspect-square overflow-hidden bg-muted mb-5 flex items-center justify-center">
+                  <Icon
+                    strokeWidth={1.25}
+                    className="w-24 h-24 text-foreground"
+                    aria-hidden
                   />
                 </div>
                 <div className="flex items-baseline justify-between gap-4 mb-2">
@@ -165,7 +148,8 @@ function Index() {
                   Item · 0{i + 1}
                 </p>
               </article>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -264,7 +248,7 @@ function Index() {
               <div className="aspect-[4/5] lg:aspect-auto lg:h-full min-h-[500px] border border-foreground overflow-hidden bg-muted">
                 <iframe
                   title="Rugre Bakery locations map"
-                  src="https://www.openstreetmap.org/export/embed.html?bbox=30.00%2C-22.37%2C30.08%2C-22.30&amp;layer=mapnik"
+                  src="https://www.openstreetmap.org/export/embed.html?bbox=30.16%2C-17.38%2C30.24%2C-17.32&amp;layer=mapnik"
                   className="w-full h-full grayscale contrast-125"
                   loading="lazy"
                 />

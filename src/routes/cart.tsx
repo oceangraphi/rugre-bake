@@ -1,0 +1,297 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { toast } from "sonner";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+import { useCart, getProduct } from "@/lib/cart";
+import { ApplePayIcon, GooglePayIcon } from "@/components/PaymentIcons";
+
+export const Route = createFileRoute("/cart")({
+  head: () => ({
+    meta: [
+      { title: "Cart — Rugre Bakery" },
+      { name: "description", content: "Review your order and check out." },
+    ],
+  }),
+  component: CartPage,
+});
+
+function formatPrice(value: number) {
+  return `$${value.toFixed(2)}`;
+}
+
+function CartPage() {
+  const { items, count, subtotal, setQty, remove, clear } = useCart();
+  const [placed, setPlaced] = useState(false);
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    collection: "Chinhoyi CBD — Flagship",
+    notes: "",
+  });
+
+  const deliveryFee = subtotal > 0 ? 3.0 : 0;
+  const total = subtotal + deliveryFee;
+
+  const onCheckout = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (items.length === 0) return;
+    setPlaced(true);
+    clear();
+    toast.success("Order placed! (This is a demo — no payment was taken.)");
+  };
+
+  if (placed) {
+    return (
+      <div className="min-h-screen bg-background text-foreground selection:bg-foreground selection:text-background">
+        <SiteHeader />
+        <section className="px-6 py-24 md:py-40">
+          <div className="max-w-[1400px] mx-auto text-center">
+            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-6">
+              Order confirmed
+            </p>
+            <h1 className="font-display font-black text-5xl md:text-8xl tracking-[-0.05em] leading-[0.85]">
+              YOUR BREAD
+              <br />
+              <span className="italic font-light">is on the way.</span>
+            </h1>
+            <p className="text-sm text-muted-foreground mt-8 max-w-md mx-auto">
+              This is a demo checkout — no payment was processed and no order was placed.
+              You'll get a confirmation email when the real thing goes live.
+            </p>
+            <Link
+              to="/"
+              className="inline-flex items-center gap-3 mt-12 bg-foreground text-background px-8 py-4 text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-foreground/85 transition-colors"
+            >
+              Back to the counter →
+            </Link>
+          </div>
+        </section>
+        <SiteFooter />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-background text-foreground selection:bg-foreground selection:text-background">
+      <SiteHeader />
+
+      {/* HEADER */}
+      <section className="px-6 pt-16 pb-12 md:pt-24 md:pb-16 border-b border-border">
+        <div className="max-w-[1400px] mx-auto">
+          <span className="inline-block font-mono text-[10px] uppercase tracking-[0.25em] border border-foreground/20 px-3 py-1.5 mb-8">
+            Cart · {count} item{count === 1 ? "" : "s"}
+          </span>
+          <h1 className="font-display font-black text-[3.5rem] sm:text-[5rem] md:text-[7rem] leading-[0.82] tracking-[-0.06em]">
+            YOUR
+            <br />
+            BASKET.
+          </h1>
+        </div>
+      </section>
+
+      {items.length === 0 ? (
+        <section className="px-6 py-24 md:py-32">
+          <div className="max-w-[1400px] mx-auto text-center">
+            <p className="font-display font-bold text-3xl mb-4">Your basket is empty.</p>
+            <p className="text-sm text-muted-foreground mb-10 max-w-sm mx-auto">
+              Head to the counter and add some freshly baked goods.
+            </p>
+            <Link
+              to="/#products"
+              className="inline-flex items-center gap-3 bg-foreground text-background px-8 py-4 text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-foreground/85 transition-colors"
+            >
+              View Today's Bake →
+            </Link>
+          </div>
+        </section>
+      ) : (
+        <section className="px-6 py-16 md:py-24">
+          <div className="max-w-[1400px] mx-auto grid lg:grid-cols-12 gap-12">
+            {/* ITEMS */}
+            <div className="lg:col-span-7 space-y-0">
+              <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground border-t border-foreground pt-6 mb-8">
+                Section (01) — Items
+              </p>
+
+              {items.map((item) => {
+                const product = getProduct(item.name);
+                const Icon = product?.icon;
+                return (
+                  <div key={item.name} className="border-t border-border py-6 flex items-center gap-6">
+                    <div className="w-16 h-16 shrink-0 bg-muted flex items-center justify-center">
+                      {Icon && <Icon strokeWidth={1.25} className="w-8 h-8 text-foreground" aria-hidden />}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h3 className="font-display font-bold text-xl tracking-tight truncate">{item.name}</h3>
+                      <p className="font-mono text-xs text-muted-foreground mt-1">
+                        {formatPrice(item.priceValue)} each
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => setQty(item.name, item.qty - 1)}
+                        className="w-8 h-8 border border-foreground text-sm font-bold hover:bg-foreground hover:text-background transition-colors"
+                        aria-label={`Decrease ${item.name} quantity`}
+                      >
+                        −
+                      </button>
+                      <span className="font-mono text-sm w-8 text-center">{item.qty}</span>
+                      <button
+                        onClick={() => setQty(item.name, item.qty + 1)}
+                        className="w-8 h-8 border border-foreground text-sm font-bold hover:bg-foreground hover:text-background transition-colors"
+                        aria-label={`Increase ${item.name} quantity`}
+                      >
+                        +
+                      </button>
+                    </div>
+                    <div className="text-right w-24 shrink-0">
+                      <p className="font-display font-bold text-lg">{formatPrice(item.priceValue * item.qty)}</p>
+                      <button
+                        onClick={() => remove(item.name)}
+                        className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground hover:text-foreground transition-colors mt-1"
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+
+              <div className="border-t border-foreground pt-6 flex justify-between items-center">
+                <button
+                  onClick={clear}
+                  className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Clear basket
+                </button>
+                <Link
+                  to="/#products"
+                  className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  + Add more items
+                </Link>
+              </div>
+            </div>
+
+            {/* SUMMARY + CHECKOUT */}
+            <div className="lg:col-span-5">
+              <div className="border border-foreground p-8 md:p-10 space-y-8 sticky top-24">
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-4">
+                    Section (02) — Checkout
+                  </p>
+                  <h2 className="font-display font-black text-3xl tracking-tight">PAY &amp; COLLECT.</h2>
+                </div>
+
+                {/* Totals */}
+                <div className="space-y-3 font-mono text-sm">
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Subtotal</span>
+                    <span>{formatPrice(subtotal)}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Delivery / Collection</span>
+                    <span>{formatPrice(deliveryFee)}</span>
+                  </div>
+                  <div className="flex justify-between border-t border-foreground pt-3 text-base">
+                    <span className="font-bold">Total</span>
+                    <span className="font-bold">{formatPrice(total)}</span>
+                  </div>
+                </div>
+
+                {/* Form */}
+                <form onSubmit={onCheckout} className="space-y-6" noValidate>
+                  <div>
+                    <label htmlFor="name" className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2">
+                      Full Name
+                    </label>
+                    <input
+                      id="name"
+                      type="text"
+                      required
+                      value={form.name}
+                      onChange={(e) => setForm({ ...form, name: e.target.value })}
+                      className="w-full bg-transparent border-b border-foreground py-3 text-base focus:outline-none focus:border-b-2"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="email" className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2">
+                      Email
+                    </label>
+                    <input
+                      id="email"
+                      type="email"
+                      required
+                      value={form.email}
+                      onChange={(e) => setForm({ ...form, email: e.target.value })}
+                      className="w-full bg-transparent border-b border-foreground py-3 text-base focus:outline-none focus:border-b-2"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="phone" className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2">
+                      Phone
+                    </label>
+                    <input
+                      id="phone"
+                      type="tel"
+                      required
+                      value={form.phone}
+                      onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                      className="w-full bg-transparent border-b border-foreground py-3 text-base focus:outline-none focus:border-b-2"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="collection" className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2">
+                      Collection Point
+                    </label>
+                    <select
+                      id="collection"
+                      value={form.collection}
+                      onChange={(e) => setForm({ ...form, collection: e.target.value })}
+                      className="w-full bg-transparent border-b border-foreground py-3 text-base focus:outline-none focus:border-b-2"
+                    >
+                      <option>Chinhoyi CBD — Flagship</option>
+                      <option>Chinhoyi — North Workshop</option>
+                      <option>Chinhoyi West — Westside Counter</option>
+                      <option>Home Delivery</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label htmlFor="notes" className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2">
+                      Notes (optional)
+                    </label>
+                    <textarea
+                      id="notes"
+                      rows={2}
+                      value={form.notes}
+                      onChange={(e) => setForm({ ...form, notes: e.target.value })}
+                      className="w-full bg-transparent border-b border-foreground py-3 text-base focus:outline-none focus:border-b-2 resize-none"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full bg-foreground text-background px-6 py-4 text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-foreground/85 transition-colors"
+                  >
+                    Place Order · {formatPrice(total)}
+                  </button>
+                  <div className="flex items-center justify-center gap-2">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                      Demo checkout — no payment is taken.
+                    </p>
+                    <ApplePayIcon className="w-5 h-5 text-foreground" />
+                    <GooglePayIcon className="w-5 h-5 text-foreground" />
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      <SiteFooter />
+    </div>
+  );
+}

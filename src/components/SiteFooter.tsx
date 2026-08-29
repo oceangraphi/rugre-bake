@@ -17,6 +17,7 @@ export function SiteFooter() {
           </div>
           <div className="md:col-span-3 space-y-3">
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Visit</p>
+            <Link to="/about" className="block text-sm hover:opacity-60">About</Link>
             <a href="/#locations" className="block text-sm hover:opacity-60">Locations</a>
             <a href="/#services" className="block text-sm hover:opacity-60">Services</a>
             <a href="/#order" className="block text-sm hover:opacity-60">Order Online</a>
