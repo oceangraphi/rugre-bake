@@ -80,6 +80,38 @@ const ROLES = [
     ],
   },
   {
+    group: "Engineering & Fleet",
+    items: [
+      {
+        title: "Engineering Manager — Electric Fleet",
+        summary:
+          "Leads our fleet of electric delivery vehicles and the platform that monitors their efficiency, range and uptime.",
+        responsibilities: [
+          "Oversee the electric vehicle fleet across all delivery routes",
+          "Own the monitoring platform tracking battery health, range and energy use",
+          "Optimize routes and dispatch to maximize vehicle utilization",
+          "Analyze telemetry to predict maintenance and reduce downtime",
+          "Coordinate with drivers, logistics and engineering teams",
+          "Drive the transition from combustion to electric delivery",
+        ],
+        skills: ["EV Fleet Operations", "Telematics & IoT", "Route Optimization", "Data Analytics", "Team Leadership"],
+      },
+      {
+        title: "Charging Infrastructure Lead",
+        summary:
+          "Owns the depot charging network that keeps our electric fleet on the road — from station deployment to load balancing and uptime.",
+        responsibilities: [
+          "Plan and deploy charging stations across depots and routes",
+          "Manage load balancing and energy sourcing to minimize cost",
+          "Monitor charger uptime and resolve faults quickly",
+          "Scale capacity as the fleet grows",
+          "Coordinate with utilities, facilities and the fleet team",
+        ],
+        skills: ["EV Charging Systems", "Power Distribution", "Vendor Management", "Facilities Planning", "Energy Management"],
+      },
+    ],
+  },
+  {
     group: "Operations & Improvement",
     items: [
       {
