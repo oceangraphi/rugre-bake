@@ -114,11 +114,11 @@ export const PRODUCTS: Product[] = [
     blurb: "Slow-simmered seasonal broths — served warm with a hunk of fresh bread.",
   },
   {
-    name: "Hand-Churned Butter",
-    price: "$8.50",
-    priceValue: 8.5,
+    name: "Amasi (Sour Milk)",
+    price: "$6.50",
+    priceValue: 6.5,
     icon: Package,
-    blurb: "Cultured butter from grass-fed cream, hand-churned in small batches. Rich, tangy, spreadable.",
+    blurb: "Traditional fermented sour milk — thick, tangy and refreshing. A Southern African staple, sold in glass bottles.",
   },
   {
     name: "Wood-Fired Pizza",
