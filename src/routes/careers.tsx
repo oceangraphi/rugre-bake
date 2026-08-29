@@ -573,7 +573,7 @@ function CareersPage() {
                 >
                   <option value="">Select a location…</option>
                   <option value="Torwa Rd">Torwa Rd</option>
-                  <option value="Mandara Mall">Mandara Mall</option>
+                  <option value="Mandara Park">Mandara Park</option>
                   <option value="Kwashava">Kwashava</option>
                   <option value="Karoi Gardens">Karoi Gardens</option>
                   <option value="Kadoma">Kadoma</option>
