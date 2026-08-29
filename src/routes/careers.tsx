@@ -572,9 +572,9 @@ function CareersPage() {
                   className="w-full bg-transparent border-b border-foreground py-3 text-lg focus:outline-none focus:border-b-2"
                 >
                   <option value="">Select a location…</option>
-                  <option value="The Main Oven — Flagship">The Main Oven — Flagship</option>
-                  <option value="North Workshop">North Workshop</option>
-                  <option value="Westside Counter">Westside Counter</option>
+                  <option value="142 Bulawayo Road, Chinhoyi CBD">142 Bulawayo Road, Chinhoyi CBD</option>
+                  <option value="88 Hunyani Street, Chinhoyi">88 Hunyani Street, Chinhoyi</option>
+                  <option value="12 Chegutu Road, Chinhoyi West">12 Chegutu Road, Chinhoyi West</option>
                   <option value="Mandara Mall">Mandara Mall</option>
                   <option value="Kwashava">Kwashava</option>
                   <option value="Karoi Gardens">Karoi Gardens</option>
