@@ -127,11 +127,11 @@ export const PRODUCTS: Product[] = [
     blurb: "Sourdough crust, farm toppings, wood-fired. Friday nights.",
   },
   {
-    name: "Granola Clusters",
+    name: "Sugar Free Granola",
     price: "$10.00",
     priceValue: 10.0,
     icon: Cookie,
-    blurb: "Oats, honey, nuts and seeds baked slow until golden.",
+    blurb: "Oats, nuts and seeds baked slow until golden. No added sugar.",
   },
 ];
 
