@@ -33,6 +33,7 @@ const STATS = [
   { value: "2003", label: "First loaf baked" },
   { value: "3,000+", label: "People in the supply chain" },
   { value: "3", label: "Counters across Chinhoyi" },
+  { value: "10", label: "Counters far & beyond" },
 ];
 
 function AboutPage() {
