@@ -69,7 +69,7 @@ const TESTIMONIALS: Array<{ q: string; who: string }> = [
   },
   {
     q: "We do the school run via the drive-thru every Friday. The kids ask for the almond croissants by name.",
-    who: "The Okafor family",
+    who: "The Montana family",
   },
   {
     q: "Their raw milk and morning sourdough have replaced three trips to three different shops.",
