@@ -220,6 +220,37 @@ function AboutPage() {
         </div>
       </section>
 
+      {/* MASTERS — inverted */}
+      <section className="px-6 py-24 md:py-32 bg-foreground text-background border-b border-border">
+        <div className="max-w-[1400px] mx-auto grid lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-5">
+            <p className="font-mono text-[10px] uppercase tracking-[0.25em] opacity-60 mb-4">
+              Section (04) — The Masters
+            </p>
+            <h2 className="font-display font-black text-5xl md:text-7xl tracking-[-0.05em] leading-[0.9]">
+              THE
+              <br />
+              12.
+            </h2>
+          </div>
+          <div className="lg:col-span-7 space-y-6">
+            <p className="text-lg opacity-80 leading-relaxed max-w-[55ch]">
+              Rugre has empowered twelve businesses — small and big — to supply the products and
+              services that keep our brand running well. From organic food producers to technology
+              and innovation partners, each one operates independently under our standards.
+            </p>
+            <p className="text-lg opacity-80 leading-relaxed max-w-[55ch]">
+              We don't acquire them. We don't own them. We choose them, we trust them, and we hold
+              them to the same soil-first principles we were built on. Twelve earned a seat — and
+              the door stays open for the next one that earns it.
+            </p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] opacity-50 pt-4">
+              Organic foods · Milling · Packaging · Logistics · Technology · Innovation
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="px-6 py-24 md:py-40 border-b border-border">
         <div className="max-w-[1400px] mx-auto text-center">
