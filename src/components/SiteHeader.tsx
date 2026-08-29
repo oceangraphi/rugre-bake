@@ -14,11 +14,11 @@ export function SiteHeader() {
           RUGRE<span className="text-foreground/30">.</span>
         </Link>
         <nav className="hidden md:flex gap-10 text-[11px] font-bold uppercase tracking-[0.2em]">
-          <Link to="/about" className="hover:opacity-60 transition-opacity">About</Link>
           <a href="/#products" className="hover:opacity-60 transition-opacity">Products</a>
           <a href="/#services" className="hover:opacity-60 transition-opacity">Services</a>
           <a href="/#locations" className="hover:opacity-60 transition-opacity">Locations</a>
           <Link to="/careers" className="hover:opacity-60 transition-opacity">Careers</Link>
+          <Link to="/about" className="hover:opacity-60 transition-opacity">About</Link>
         </nav>
         <div className="flex items-center gap-4">
           {showCart && (
