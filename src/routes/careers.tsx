@@ -620,7 +620,7 @@ function CareersPage() {
                   <option value="Mandara Park">Mandara Park</option>
                   <option value="Kwashava">Kwashava</option>
                   <option value="Karoi Gardens">Karoi Gardens</option>
-                  <option value="Kadoma">Kadoma</option>
+                  <option value="Kadoma Inn">Kadoma Inn</option>
                   <option value="Kariba">Kariba</option>
                 </select>
                 {errors.location && (

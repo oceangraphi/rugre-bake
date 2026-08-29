@@ -241,8 +241,8 @@ function AboutPage() {
             </p>
             <p className="text-lg opacity-80 leading-relaxed max-w-[55ch]">
               We don't acquire them. We don't own them. We choose them, we trust them, and we hold
-              them to the same soil-first principles we were built on. Twelve earned a seat — and
-              the door stays open for the next one that earns it.
+              them to the same soil-first principles we were built on. Eighteen earned a seat — and
+              the door stays open for the next one that makes the cut.
             </p>
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] opacity-50 pt-4">
               Organic foods · Milling · Packaging · Logistics · Technology · Innovation
