@@ -230,12 +230,12 @@ function AboutPage() {
             <h2 className="font-display font-black text-5xl md:text-7xl tracking-[-0.05em] leading-[0.9]">
               THE
               <br />
-              12.
+              18.
             </h2>
           </div>
           <div className="lg:col-span-7 space-y-6">
             <p className="text-lg opacity-80 leading-relaxed max-w-[55ch]">
-              Rugre has empowered twelve businesses — small and big — to supply the products and
+              Rugre has empowered eighteen businesses — small and big — to supply the products and
               services that keep our brand running well. From organic food producers to technology
               and innovation partners, each one operates independently under our standards.
             </p>
