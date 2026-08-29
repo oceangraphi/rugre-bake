@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { toast } from "sonner";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { useCart, getProduct } from "@/lib/cart";
 import { ApplePayIcon, GooglePayIcon } from "@/components/PaymentIcons";
+import { FarmCaptcha } from "@/components/FarmCaptcha";
 
 export const Route = createFileRoute("/cart")({
   head: () => ({
@@ -23,6 +24,8 @@ function formatPrice(value: number) {
 function CartPage() {
   const { items, count, subtotal, setQty, remove, clear } = useCart();
   const [placed, setPlaced] = useState(false);
+  const [showCaptcha, setShowCaptcha] = useState(false);
+  const pendingOrder = useRef(false);
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -34,12 +37,46 @@ function CartPage() {
   const deliveryFee = subtotal > 0 ? 3.0 : 0;
   const total = subtotal + deliveryFee;
 
+  const doCheckout = async (captchaToken: string) => {
+    if (items.length === 0) return;
+    const itemsList = items
+      .map((item) => `${item.name} × ${item.qty} — ${formatPrice(item.priceValue * item.qty)}`)
+      .join("\n");
+    try {
+      const res = await fetch("/api/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "order",
+          name: form.name,
+          email: form.email,
+          phone: form.phone,
+          collection: form.collection,
+          notes: form.notes,
+          items: itemsList,
+          total: formatPrice(total),
+          captchaToken,
+        }),
+      });
+      if (!res.ok) {
+        const body = await res.json().catch(() => null);
+        throw new Error(body?.error || "Server error");
+      }
+      setPlaced(true);
+      clear();
+      toast.success("Order placed! We'll confirm by email shortly.");
+      setTimeout(() => setShowCaptcha(false), 800);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+      setShowCaptcha(false);
+    }
+  };
+
   const onCheckout = (e: React.FormEvent) => {
     e.preventDefault();
     if (items.length === 0) return;
-    setPlaced(true);
-    clear();
-    toast.success("Order placed! (This is a demo — no payment was taken.)");
+    // Show captcha — order will auto-submit when solved
+    setShowCaptcha(true);
   };
 
   if (placed) {
@@ -57,8 +94,8 @@ function CartPage() {
               <span className="italic font-light">is on the way.</span>
             </h1>
             <p className="text-sm text-muted-foreground mt-8 max-w-md mx-auto">
-              This is a demo checkout — no payment was processed and no order was placed.
-              You'll get a confirmation email when the real thing goes live.
+              We've received your order and sent a confirmation to your email. Your bread is on the
+              way.
             </p>
             <Link
               to="/"
@@ -119,12 +156,19 @@ function CartPage() {
                 const product = getProduct(item.name);
                 const Icon = product?.icon;
                 return (
-                  <div key={item.name} className="border-t border-border py-6 flex items-center gap-6">
+                  <div
+                    key={item.name}
+                    className="border-t border-border py-6 flex items-center gap-6"
+                  >
                     <div className="w-16 h-16 shrink-0 bg-muted flex items-center justify-center">
-                      {Icon && <Icon strokeWidth={1.25} className="w-8 h-8 text-foreground" aria-hidden />}
+                      {Icon && (
+                        <Icon strokeWidth={1.25} className="w-8 h-8 text-foreground" aria-hidden />
+                      )}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h3 className="font-display font-bold text-xl tracking-tight truncate">{item.name}</h3>
+                      <h3 className="font-display font-bold text-xl tracking-tight truncate">
+                        {item.name}
+                      </h3>
                       <p className="font-mono text-xs text-muted-foreground mt-1">
                         {formatPrice(item.priceValue)} each
                       </p>
@@ -147,7 +191,9 @@ function CartPage() {
                       </button>
                     </div>
                     <div className="text-right w-24 shrink-0">
-                      <p className="font-display font-bold text-lg">{formatPrice(item.priceValue * item.qty)}</p>
+                      <p className="font-display font-bold text-lg">
+                        {formatPrice(item.priceValue * item.qty)}
+                      </p>
                       <button
                         onClick={() => remove(item.name)}
                         className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground hover:text-foreground transition-colors mt-1"
@@ -182,7 +228,9 @@ function CartPage() {
                   <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-4">
                     Section (02) — Checkout
                   </p>
-                  <h2 className="font-display font-black text-3xl tracking-tight">PAY &amp; COLLECT.</h2>
+                  <h2 className="font-display font-black text-3xl tracking-tight">
+                    PAY &amp; COLLECT.
+                  </h2>
                 </div>
 
                 {/* Totals */}
@@ -204,7 +252,10 @@ function CartPage() {
                 {/* Form */}
                 <form onSubmit={onCheckout} className="space-y-6" noValidate>
                   <div>
-                    <label htmlFor="name" className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2">
+                    <label
+                      htmlFor="name"
+                      className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
+                    >
                       Full Name
                     </label>
                     <input
@@ -217,7 +268,10 @@ function CartPage() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="email" className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2">
+                    <label
+                      htmlFor="email"
+                      className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
+                    >
                       Email
                     </label>
                     <input
@@ -230,7 +284,10 @@ function CartPage() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="phone" className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2">
+                    <label
+                      htmlFor="phone"
+                      className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
+                    >
                       Phone
                     </label>
                     <input
@@ -243,7 +300,10 @@ function CartPage() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="collection" className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2">
+                    <label
+                      htmlFor="collection"
+                      className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
+                    >
                       Collection Point
                     </label>
                     <select
@@ -259,7 +319,10 @@ function CartPage() {
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="notes" className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2">
+                    <label
+                      htmlFor="notes"
+                      className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
+                    >
                       Notes (optional)
                     </label>
                     <textarea
@@ -271,15 +334,18 @@ function CartPage() {
                     />
                   </div>
 
+                  <FarmCaptcha active={showCaptcha} onVerified={doCheckout} />
+
                   <button
                     type="submit"
-                    className="w-full bg-foreground text-background px-6 py-4 text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-foreground/85 transition-colors"
+                    disabled={showCaptcha}
+                    className="w-full bg-foreground text-background px-6 py-4 text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-foreground/85 transition-colors disabled:opacity-50"
                   >
                     Place Order · {formatPrice(total)}
                   </button>
                   <div className="flex items-center justify-center gap-2">
                     <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                      Demo checkout — no payment is taken.
+                      Order confirmation sent by email.
                     </p>
                     <ApplePayIcon className="w-5 h-5 text-foreground" />
                     <GooglePayIcon className="w-5 h-5 text-foreground" />

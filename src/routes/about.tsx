@@ -7,25 +7,61 @@ export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
       { title: "About — Rugre Bakery | From Farm to Loaf Since 1990" },
-      { name: "description", content: "Rugre began as a farm in Chinhoyi in 1990. Three decades later, we're a bakery feeding neighborhoods — with over 3,000 hands across the supply chain." },
+      {
+        name: "description",
+        content:
+          "Rugre began as a farm in Chinhoyi in 1990. Three decades later, we're a bakery feeding neighborhoods — with over 3,000 hands across the supply chain.",
+      },
       { property: "og:title", content: "About Rugre Bakery" },
-      { property: "og:description", content: "From a Chinhoyi farm in 1990 to a bakery employing 3,000+ across the supply chain. Our story, our hands, our bread." },
+      {
+        property: "og:description",
+        content:
+          "From a Chinhoyi farm in 1990 to a bakery employing 3,000+ across the supply chain. Our story, our hands, our bread.",
+      },
     ],
   }),
   component: AboutPage,
 });
 
 const TIMELINE = [
-  { year: "1990", title: "The First Furrow", body: "It started with soil. A family farm in Chinhoyi — maize, sunflowers, and a few head of cattle. No bakery, no ovens. Just a belief that good land grows good food." },
-  { year: "2003", title: "Flour Meets Fire", body: "Thirteen years in, we planted wheat beside the maize and milled our own flour. A single wood-fired oven was built behind the mil. The first loaves went to neighbors. They came back the next morning for more." },
-  { year: "Today", title: "Three Thousand Hands", body: "That one oven became a chain of counters, a fleet of delivery vans, and a supply chain that feeds thousands daily. Over 3,000 people — farmers, millers, bakers, drivers — earn their living keeping Rugre on the table." },
+  {
+    year: "1990",
+    title: "The First Furrow",
+    body: "It started with soil. A family farm in Chinhoyi — maize, sunflowers, and a few head of cattle. No bakery, no ovens. Just a belief that good land grows good food.",
+  },
+  {
+    year: "2003",
+    title: "Flour Meets Fire",
+    body: "Thirteen years in, we planted wheat beside the maize and milled our own flour. A single wood-fired oven was built behind the mil. The first loaves went to neighbors. They came back the next morning for more.",
+  },
+  {
+    year: "Today",
+    title: "Three Thousand Hands",
+    body: "That one oven became a chain of counters, a fleet of delivery vans, and a supply chain that feeds thousands daily. Over 3,000 people — farmers, millers, bakers, drivers — earn their living keeping Rugre on the table.",
+  },
 ];
 
 const VALUES = [
-  { tag: "01", title: "Soil First", body: "Everything we bake begins underground. We farm regeneratively, rotate crops, and give the land time to recover. Healthy soil is the only secret ingredient." },
-  { tag: "02", title: "Slow by Design", body: "We don't rush fermentation, and we don't rush growth. A 36-hour levain and a 30-year plan have the same logic: give it the time it needs." },
-  { tag: "03", title: "Hands, Not Machines", body: "Our bread is shaped by people, not production lines. We employ over 3,000 across the chain because we believe a livelihood is the most valuable thing we can bake." },
-  { tag: "04", title: "Rooted in Chinhoyi", body: "We grew here. We stayed here. The town that fed our first farm still feeds our flagship oven. Expansion never meant leaving home." },
+  {
+    tag: "01",
+    title: "Soil First",
+    body: "Everything we bake begins underground. We farm regeneratively, rotate crops, and give the land time to recover. Healthy soil is the only secret ingredient.",
+  },
+  {
+    tag: "02",
+    title: "Slow by Design",
+    body: "We don't rush fermentation, and we don't rush growth. A 36-hour levain and a 30-year plan have the same logic: give it the time it needs.",
+  },
+  {
+    tag: "03",
+    title: "Hands, Not Machines",
+    body: "Our bread is shaped by people, not production lines. We employ over 3,000 across the chain because we believe a livelihood is the most valuable thing we can bake.",
+  },
+  {
+    tag: "04",
+    title: "Rooted in Chinhoyi",
+    body: "We grew here. We stayed here. The town that fed our first farm still feeds our flagship oven. Expansion never meant leaving home.",
+  },
 ];
 
 const STATS = [
@@ -57,7 +93,9 @@ function AboutPage() {
           <div className="grid md:grid-cols-3 gap-8 mt-16 max-w-4xl">
             {STATS.map((s) => (
               <div key={s.label}>
-                <p className="font-display font-black text-3xl md:text-4xl tracking-tight">{s.value}</p>
+                <p className="font-display font-black text-3xl md:text-4xl tracking-tight">
+                  {s.value}
+                </p>
                 <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground mt-2">
                   {s.label}
                 </p>
@@ -83,13 +121,22 @@ function AboutPage() {
 
           <div className="space-y-0">
             {TIMELINE.map((t, i) => (
-              <div key={t.year} className="border-t border-foreground py-10 md:py-14 grid md:grid-cols-12 gap-8 group">
+              <div
+                key={t.year}
+                className="border-t border-foreground py-10 md:py-14 grid md:grid-cols-12 gap-8 group"
+              >
                 <div className="md:col-span-3">
-                  <p className="font-display font-black text-5xl md:text-6xl tracking-tight">{t.year}</p>
+                  <p className="font-display font-black text-5xl md:text-6xl tracking-tight">
+                    {t.year}
+                  </p>
                 </div>
                 <div className="md:col-span-8 md:col-start-5 space-y-4">
-                  <h3 className="font-display font-bold text-2xl md:text-3xl tracking-tight">{t.title}</h3>
-                  <p className="text-base text-foreground/80 leading-relaxed max-w-[55ch]">{t.body}</p>
+                  <h3 className="font-display font-bold text-2xl md:text-3xl tracking-tight">
+                    {t.title}
+                  </h3>
+                  <p className="text-base text-foreground/80 leading-relaxed max-w-[55ch]">
+                    {t.body}
+                  </p>
                 </div>
                 <div className="md:col-span-1 flex md:justify-end">
                   <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
@@ -125,9 +172,16 @@ function AboutPage() {
 
           <div className="grid md:grid-cols-2 gap-px bg-background/10">
             {VALUES.map((v) => (
-              <div key={v.title} className="bg-foreground p-8 md:p-10 space-y-5 min-h-[220px] flex flex-col">
-                <span className="font-mono text-[10px] uppercase tracking-[0.25em] opacity-50">{v.tag}</span>
-                <h3 className="font-display font-black text-2xl md:text-3xl tracking-tight">{v.title}</h3>
+              <div
+                key={v.title}
+                className="bg-foreground p-8 md:p-10 space-y-5 min-h-[220px] flex flex-col"
+              >
+                <span className="font-mono text-[10px] uppercase tracking-[0.25em] opacity-50">
+                  {v.tag}
+                </span>
+                <h3 className="font-display font-black text-2xl md:text-3xl tracking-tight">
+                  {v.title}
+                </h3>
                 <p className="text-sm opacity-70 leading-relaxed mt-auto">{v.body}</p>
               </div>
             ))}
@@ -151,8 +205,8 @@ function AboutPage() {
           <div className="lg:col-span-7 space-y-6">
             <p className="text-lg text-foreground/80 leading-relaxed max-w-[55ch]">
               A loaf of Rugre bread passes through many hands before it reaches yours. The farmer
-              who sows the wheat. The miller who grinds the flour. The baker who shapes the dough
-              at 4am. The driver who carries it to your counter before sunrise.
+              who sows the wheat. The miller who grinds the flour. The baker who shapes the dough at
+              4am. The driver who carries it to your counter before sunrise.
             </p>
             <p className="text-lg text-foreground/80 leading-relaxed max-w-[55ch]">
               Over three thousand people earn their living along that chain — and we know most of

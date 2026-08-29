@@ -74,10 +74,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Rugre — Organic Bakery. Slow fermented. Stone baked." },
-      { name: "description", content: "Rugre is a neighborhood organic bakery: heritage sourdough, raw dairy, pastries, sandwiches, fresh juices and small-batch coffee. Order online, click & collect, or local delivery." },
+      {
+        name: "description",
+        content:
+          "Rugre is a neighborhood organic bakery: heritage sourdough, raw dairy, pastries, sandwiches, fresh juices and small-batch coffee. Order online, click & collect, or local delivery.",
+      },
       { name: "author", content: "Rugre Bakery" },
       { property: "og:title", content: "Rugre — Organic Bakery" },
-      { property: "og:description", content: "Slow fermented. Stone baked. Heritage grains from local fields, baked daily." },
+      {
+        property: "og:description",
+        content: "Slow fermented. Stone baked. Heritage grains from local fields, baked daily.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -85,7 +92,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,

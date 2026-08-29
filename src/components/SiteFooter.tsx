@@ -16,18 +16,38 @@ export function SiteFooter() {
             </p>
           </div>
           <div className="md:col-span-3 space-y-3">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Visit</p>
-            <Link to="/about" className="block text-sm hover:opacity-60">About</Link>
-            <a href="/#locations" className="block text-sm hover:opacity-60">Locations</a>
-            <a href="/#services" className="block text-sm hover:opacity-60">Services</a>
-            <a href="/#order" className="block text-sm hover:opacity-60">Order Online</a>
-            <Link to="/careers" className="block text-sm hover:opacity-60">Careers</Link>
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+              Visit
+            </p>
+            <Link to="/about" className="block text-sm hover:opacity-60">
+              About
+            </Link>
+            <a href="/#locations" className="block text-sm hover:opacity-60">
+              Locations
+            </a>
+            <a href="/#services" className="block text-sm hover:opacity-60">
+              Services
+            </a>
+            <a href="/#order" className="block text-sm hover:opacity-60">
+              Order Online
+            </a>
+            <Link to="/careers" className="block text-sm hover:opacity-60">
+              Careers
+            </Link>
           </div>
           <div className="md:col-span-3 space-y-3">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Legal</p>
-            <Link to="/privacy" className="block text-sm hover:opacity-60">Privacy Policy</Link>
-            <Link to="/terms" className="block text-sm hover:opacity-60">Terms of Service</Link>
-            <a href="mailto:hello@rugre.bakery" className="block text-sm hover:opacity-60">hello@rugre.bakery</a>
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+              Legal
+            </p>
+            <Link to="/privacy" className="block text-sm hover:opacity-60">
+              Privacy Policy
+            </Link>
+            <Link to="/terms" className="block text-sm hover:opacity-60">
+              Terms of Service
+            </Link>
+            <a href="mailto:hello@rugre.bakery" className="block text-sm hover:opacity-60">
+              hello@rugre.bakery
+            </a>
           </div>
         </div>
         <div className="mt-16 pt-8 border-t border-border flex flex-col md:flex-row justify-between gap-4 text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">

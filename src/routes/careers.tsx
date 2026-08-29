@@ -9,9 +9,17 @@ export const Route = createFileRoute("/careers")({
   head: () => ({
     meta: [
       { title: "Careers — Rugre Bakery | Food Quality & Operations Roles" },
-      { name: "description", content: "Join Rugre Bakery. Open roles in food quality assurance, safety, bakery production, supply chain and more. Various locations. Market-rate pay with healthcare and benefits." },
+      {
+        name: "description",
+        content:
+          "Join Rugre Bakery. Open roles in food quality assurance, safety, bakery production, supply chain and more. Various locations. Market-rate pay with healthcare and benefits.",
+      },
       { property: "og:title", content: "Careers at Rugre Bakery" },
-      { property: "og:description", content: "Open roles across food quality, safety, and operations. Various locations. Market-rate pay with benefits." },
+      {
+        property: "og:description",
+        content:
+          "Open roles across food quality, safety, and operations. Various locations. Market-rate pay with benefits.",
+      },
     ],
   }),
   component: CareersPage,
@@ -94,7 +102,13 @@ const ROLES = [
           "Coordinate with drivers, logistics and engineering teams",
           "Drive the transition from combustion to electric delivery",
         ],
-        skills: ["EV Fleet Operations", "Telematics & IoT", "Route Optimization", "Data Analytics", "Team Leadership"],
+        skills: [
+          "EV Fleet Operations",
+          "Telematics & IoT",
+          "Route Optimization",
+          "Data Analytics",
+          "Team Leadership",
+        ],
       },
       {
         title: "Charging Infrastructure Lead",
@@ -107,7 +121,13 @@ const ROLES = [
           "Scale capacity as the fleet grows",
           "Coordinate with utilities, facilities and the fleet team",
         ],
-        skills: ["EV Charging Systems", "Power Distribution", "Vendor Management", "Facilities Planning", "Energy Management"],
+        skills: [
+          "EV Charging Systems",
+          "Power Distribution",
+          "Vendor Management",
+          "Facilities Planning",
+          "Energy Management",
+        ],
       },
     ],
   },
@@ -169,15 +189,51 @@ const ROLES = [
 ];
 
 const BENEFITS = [
-  { tag: "01", title: "Healthcare", body: "Comprehensive medical, dental and vision cover for you and your dependents." },
-  { tag: "02", title: "Paid Time Off", body: "Generous annual leave, sick days, and paid public holidays to rest and reset." },
-  { tag: "03", title: "Parental Leave", body: "Fully paid maternity, paternity and adoption leave to support new families." },
-  { tag: "04", title: "Retirement Plan", body: "Employer-matched pension contributions to build long-term financial security." },
-  { tag: "05", title: "Training & Certifications", body: "Sponsored HACCP, ISO 22000 and food-safety certifications, plus continued learning." },
-  { tag: "06", title: "Daily Fresh Bread", body: "A daily allowance of bread, pastries and beverages from our counters." },
-  { tag: "07", title: "Performance Bonuses", body: "Annual performance and team bonuses tied to quality and safety outcomes." },
-  { tag: "08", title: "Wellness Support", body: "Mental health resources, employee assistance program and wellness stipends." },
-  { tag: "09", title: "Transport Allowance", body: "Commuter support for shift workers and field-based roles." },
+  {
+    tag: "01",
+    title: "Healthcare",
+    body: "Comprehensive medical, dental and vision cover for you and your dependents.",
+  },
+  {
+    tag: "02",
+    title: "Paid Time Off",
+    body: "Generous annual leave, sick days, and paid public holidays to rest and reset.",
+  },
+  {
+    tag: "03",
+    title: "Parental Leave",
+    body: "Fully paid maternity, paternity and adoption leave to support new families.",
+  },
+  {
+    tag: "04",
+    title: "Retirement Plan",
+    body: "Employer-matched pension contributions to build long-term financial security.",
+  },
+  {
+    tag: "05",
+    title: "Training & Certifications",
+    body: "Sponsored HACCP, ISO 22000 and food-safety certifications, plus continued learning.",
+  },
+  {
+    tag: "06",
+    title: "Daily Fresh Bread",
+    body: "A daily allowance of bread, pastries and beverages from our counters.",
+  },
+  {
+    tag: "07",
+    title: "Performance Bonuses",
+    body: "Annual performance and team bonuses tied to quality and safety outcomes.",
+  },
+  {
+    tag: "08",
+    title: "Wellness Support",
+    body: "Mental health resources, employee assistance program and wellness stipends.",
+  },
+  {
+    tag: "09",
+    title: "Transport Allowance",
+    body: "Commuter support for shift workers and field-based roles.",
+  },
 ];
 
 const cvSchema = z.object({
@@ -211,7 +267,7 @@ function CareersPage() {
     }, 50);
   };
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const result = cvSchema.safeParse(form);
     if (!result.success) {
@@ -224,15 +280,39 @@ function CareersPage() {
     }
     setErrors({});
     setSubmitting(true);
-    const subject = encodeURIComponent(`Application — ${result.data.role}`);
-    const body = encodeURIComponent(
-      `Name: ${result.data.name}\nEmail: ${result.data.email}\nPhone: ${result.data.phone}\nRole: ${result.data.role}\nPreferred Location: ${result.data.location}\nCV File: ${result.data.cvFileName}\n\nCover Letter:\n${result.data.coverLetter || "(none)"}\n\n— Please attach your CV file when sending this email.`
-    );
-    window.location.href = `mailto:careers@rugre.bakery?subject=${subject}&body=${body}`;
-    setTimeout(() => {
-      toast.success("Opening your email app — remember to attach your CV file.");
+    try {
+      const res = await fetch("/api/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "careers",
+          name: result.data.name,
+          email: result.data.email,
+          phone: result.data.phone,
+          role: result.data.role,
+          location: result.data.location,
+          coverLetter: result.data.coverLetter,
+        }),
+      });
+      if (!res.ok) {
+        const text = await res.text().catch(() => "Server error");
+        throw new Error(text || "Server error");
+      }
+      toast.success("Application submitted! We'll reply within two weeks.");
+      setForm({
+        name: "",
+        email: "",
+        phone: "",
+        role: "",
+        location: "",
+        coverLetter: "",
+        cvFileName: "",
+      });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    } finally {
       setSubmitting(false);
-    }, 300);
+    }
   };
 
   const allRoles = ROLES.flatMap((g) => g.items.map((i) => i.title));
@@ -256,15 +336,21 @@ function CareersPage() {
           </h1>
           <div className="grid md:grid-cols-3 gap-8 mt-16 max-w-4xl">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-2">Locations</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-2">
+                Locations
+              </p>
               <p className="font-display font-bold text-2xl">Various</p>
             </div>
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-2">Compensation</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-2">
+                Compensation
+              </p>
               <p className="font-display font-bold text-2xl">$Market Rates</p>
             </div>
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-2">Open Roles</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-2">
+                Open Roles
+              </p>
               <p className="font-display font-bold text-2xl">{allRoles.length} positions</p>
             </div>
           </div>
@@ -294,7 +380,9 @@ function CareersPage() {
                 {group.items.map((role, i) => (
                   <article key={role.title} className="space-y-5">
                     <div className="flex items-baseline justify-between gap-4">
-                      <h3 className="font-display font-bold text-2xl md:text-3xl tracking-tight">{role.title}</h3>
+                      <h3 className="font-display font-bold text-2xl md:text-3xl tracking-tight">
+                        {role.title}
+                      </h3>
                       <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground whitespace-nowrap">
                         0{i + 1}
                       </span>
@@ -302,16 +390,22 @@ function CareersPage() {
                     <p className="text-base text-foreground/80 max-w-[55ch]">{role.summary}</p>
                     <div className="grid sm:grid-cols-2 gap-4 text-xs">
                       <div>
-                        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-1">Location</p>
+                        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-1">
+                          Location
+                        </p>
                         <p>Various</p>
                       </div>
                       <div>
-                        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-1">Pay</p>
+                        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-1">
+                          Pay
+                        </p>
                         <p>$Market Rates</p>
                       </div>
                     </div>
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-2">Responsibilities</p>
+                      <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-2">
+                        Responsibilities
+                      </p>
                       <ul className="space-y-1 text-sm text-foreground/80 list-disc pl-5">
                         {role.responsibilities.map((r) => (
                           <li key={r}>{r}</li>
@@ -325,7 +419,10 @@ function CareersPage() {
                         </p>
                         <div className="flex flex-wrap gap-2">
                           {role.skills.map((s) => (
-                            <span key={s} className="text-[11px] font-mono uppercase tracking-[0.18em] border border-foreground/20 px-2.5 py-1">
+                            <span
+                              key={s}
+                              className="text-[11px] font-mono uppercase tracking-[0.18em] border border-foreground/20 px-2.5 py-1"
+                            >
                               {s}
                             </span>
                           ))}
@@ -363,16 +460,23 @@ function CareersPage() {
               </h2>
             </div>
             <p className="md:col-span-5 md:pt-8 text-base opacity-70 max-w-md">
-              Healthcare, time off, learning budgets, and the daily bread you helped bake. The
-              full package, with no fine print.
+              Healthcare, time off, learning budgets, and the daily bread you helped bake. The full
+              package, with no fine print.
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-px bg-background/10">
             {BENEFITS.map((b) => (
-              <div key={b.title} className="bg-foreground p-8 md:p-10 space-y-5 min-h-[220px] flex flex-col">
-                <span className="font-mono text-[10px] uppercase tracking-[0.25em] opacity-50">{b.tag}</span>
-                <h3 className="font-display font-black text-2xl md:text-3xl tracking-tight">{b.title}</h3>
+              <div
+                key={b.title}
+                className="bg-foreground p-8 md:p-10 space-y-5 min-h-[220px] flex flex-col"
+              >
+                <span className="font-mono text-[10px] uppercase tracking-[0.25em] opacity-50">
+                  {b.tag}
+                </span>
+                <h3 className="font-display font-black text-2xl md:text-3xl tracking-tight">
+                  {b.title}
+                </h3>
                 <p className="text-sm opacity-70 leading-relaxed mt-auto">{b.body}</p>
               </div>
             ))}
@@ -393,15 +497,18 @@ function CareersPage() {
               <span className="italic font-light">your CV.</span>
             </h2>
             <p className="text-sm text-muted-foreground mt-6 max-w-sm">
-              Fill out the form and attach your CV. We read every application and reply within
-              two weeks of submission.
+              Fill out the form and attach your CV. We read every application and reply within two
+              weeks of submission.
             </p>
           </div>
 
           <form ref={formRef} onSubmit={onSubmit} className="lg:col-span-7 space-y-8" noValidate>
             <div className="grid md:grid-cols-2 gap-8">
               <div>
-                <label htmlFor="name" className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2">
+                <label
+                  htmlFor="name"
+                  className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
+                >
                   Full Name
                 </label>
                 <input
@@ -415,7 +522,10 @@ function CareersPage() {
                 {errors.name && <p className="text-xs text-destructive mt-2">{errors.name}</p>}
               </div>
               <div>
-                <label htmlFor="email" className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2">
+                <label
+                  htmlFor="email"
+                  className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
+                >
                   Email
                 </label>
                 <input
@@ -432,7 +542,10 @@ function CareersPage() {
 
             <div className="grid md:grid-cols-2 gap-8">
               <div>
-                <label htmlFor="phone" className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2">
+                <label
+                  htmlFor="phone"
+                  className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
+                >
                   Phone
                 </label>
                 <input
@@ -446,24 +559,32 @@ function CareersPage() {
                 {errors.phone && <p className="text-xs text-destructive mt-2">{errors.phone}</p>}
               </div>
               <div>
-                <label htmlFor="location" className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2">
+                <label
+                  htmlFor="location"
+                  className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
+                >
                   Preferred Location
                 </label>
                 <input
                   id="location"
                   type="text"
                   maxLength={120}
-                  placeholder="e.g. Musina CBD"
+                  placeholder="e.g. Chinhoyi CBD"
                   value={form.location}
                   onChange={(e) => setForm({ ...form, location: e.target.value })}
                   className="w-full bg-transparent border-b border-foreground py-3 text-lg focus:outline-none focus:border-b-2 placeholder:text-muted-foreground/50"
                 />
-                {errors.location && <p className="text-xs text-destructive mt-2">{errors.location}</p>}
+                {errors.location && (
+                  <p className="text-xs text-destructive mt-2">{errors.location}</p>
+                )}
               </div>
             </div>
 
             <div>
-              <label htmlFor="role" className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2">
+              <label
+                htmlFor="role"
+                className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
+              >
                 Role
               </label>
               <select
@@ -474,14 +595,19 @@ function CareersPage() {
               >
                 <option value="">Select a role…</option>
                 {allRoles.map((r) => (
-                  <option key={r} value={r}>{r}</option>
+                  <option key={r} value={r}>
+                    {r}
+                  </option>
                 ))}
               </select>
               {errors.role && <p className="text-xs text-destructive mt-2">{errors.role}</p>}
             </div>
 
             <div>
-              <label htmlFor="cv" className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2">
+              <label
+                htmlFor="cv"
+                className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
+              >
                 CV / Resume (PDF, DOC, DOCX)
               </label>
               <input
@@ -494,11 +620,16 @@ function CareersPage() {
               {form.cvFileName && (
                 <p className="text-xs text-muted-foreground mt-2">Attached: {form.cvFileName}</p>
               )}
-              {errors.cvFileName && <p className="text-xs text-destructive mt-2">{errors.cvFileName}</p>}
+              {errors.cvFileName && (
+                <p className="text-xs text-destructive mt-2">{errors.cvFileName}</p>
+              )}
             </div>
 
             <div>
-              <label htmlFor="cover" className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2">
+              <label
+                htmlFor="cover"
+                className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
+              >
                 Cover Letter (optional)
               </label>
               <textarea
@@ -512,8 +643,7 @@ function CareersPage() {
             </div>
 
             <p className="text-[11px] text-muted-foreground leading-relaxed">
-              Submitting opens your email app pre-filled with your details. Please attach the CV
-              file to the email before sending it to careers@rugre.bakery.
+              We read every application and reply within two weeks of submission.
             </p>
 
             <button

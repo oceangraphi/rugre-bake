@@ -9,7 +9,11 @@ export const Route = createFileRoute("/order")({
   head: () => ({
     meta: [
       { title: "Order Online — Rugre Bakery" },
-      { name: "description", content: "Order today's bake online. Add items to your basket and check out for click & collect or delivery." },
+      {
+        name: "description",
+        content:
+          "Order today's bake online. Add items to your basket and check out for click & collect or delivery.",
+      },
     ],
   }),
   component: OrderPage,
@@ -63,17 +67,17 @@ function OrderPage() {
               return (
                 <article key={p.name} className="group hover-grow">
                   <div className="aspect-square overflow-hidden bg-muted mb-5 flex items-center justify-center">
-                    <Icon
-                      strokeWidth={1.25}
-                      className="w-24 h-24 text-foreground"
-                      aria-hidden
-                    />
+                    <Icon strokeWidth={1.25} className="w-24 h-24 text-foreground" aria-hidden />
                   </div>
                   <div className="flex items-baseline justify-between gap-4 mb-2">
                     <h3 className="font-display font-bold text-2xl tracking-tight">{p.name}</h3>
-                    <span className="font-mono text-xs text-muted-foreground whitespace-nowrap">{p.price}</span>
+                    <span className="font-mono text-xs text-muted-foreground whitespace-nowrap">
+                      {p.price}
+                    </span>
                   </div>
-                  <p className="text-sm text-muted-foreground leading-relaxed max-w-[40ch]">{p.blurb}</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed max-w-[40ch]">
+                    {p.blurb}
+                  </p>
                   <div className="flex items-center justify-between gap-4 mt-4">
                     <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
                       Item · 0{i + 1}
