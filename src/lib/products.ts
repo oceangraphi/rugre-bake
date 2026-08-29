@@ -12,9 +12,9 @@ import {
   Egg,
   EggFried,
   Soup,
-  CookingPot,
   Pizza,
   Cookie,
+  Package,
 } from "lucide-react";
 
 export type Product = {
@@ -117,7 +117,7 @@ export const PRODUCTS: Product[] = [
     name: "Hand-Churned Butter",
     price: "$8.50",
     priceValue: 8.5,
-    icon: CookingPot,
+    icon: Package,
     blurb: "Cultured butter from grass-fed cream, hand-churned in small batches. Rich, tangy, spreadable.",
   },
   {
