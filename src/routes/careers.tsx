@@ -565,15 +565,20 @@ function CareersPage() {
                 >
                   Preferred Location
                 </label>
-                <input
+                <select
                   id="location"
-                  type="text"
-                  maxLength={120}
-                  placeholder="e.g. Chinhoyi CBD"
                   value={form.location}
                   onChange={(e) => setForm({ ...form, location: e.target.value })}
-                  className="w-full bg-transparent border-b border-foreground py-3 text-lg focus:outline-none focus:border-b-2 placeholder:text-muted-foreground/50"
-                />
+                  className="w-full bg-transparent border-b border-foreground py-3 text-lg focus:outline-none focus:border-b-2"
+                >
+                  <option value="">Select a location…</option>
+                  <option value="The Main Oven — Flagship">The Main Oven — Flagship</option>
+                  <option value="North Workshop">North Workshop</option>
+                  <option value="Westside Counter">Westside Counter</option>
+                  <option value="Mandara Mall">Mandara Mall</option>
+                  <option value="Kwashava">Kwashava</option>
+                  <option value="Karoi Gardens">Karoi Gardens</option>
+                </select>
                 {errors.location && (
                   <p className="text-xs text-destructive mt-2">{errors.location}</p>
                 )}
