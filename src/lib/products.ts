@@ -14,7 +14,6 @@ import {
   Soup,
   Pizza,
   Cookie,
-  Package,
 } from "lucide-react";
 
 export type Product = {
@@ -117,22 +116,22 @@ export const PRODUCTS: Product[] = [
     name: "Amasi (Sour Milk)",
     price: "$6.50",
     priceValue: 6.5,
-    icon: Package,
-    blurb: "Traditional fermented sour milk — thick, tangy and refreshing. A Southern African staple, sold in glass bottles.",
+    icon: Milk,
+    blurb: "Traditional fermented sour milk — thick, tangy, refreshing. A local staple.",
   },
   {
     name: "Wood-Fired Pizza",
     price: "From $15",
     priceValue: 15.0,
     icon: Pizza,
-    blurb: "Sourdough crust, farm toppings, baked in the same wood-fired oven as the bread. Friday nights.",
+    blurb: "Sourdough crust, farm toppings, wood-fired. Friday nights.",
   },
   {
     name: "Granola Clusters",
     price: "$10.00",
     priceValue: 10.0,
     icon: Cookie,
-    blurb: "Oats, honey, nuts and seeds baked slow until golden. Breakfast in a handful.",
+    blurb: "Oats, honey, nuts and seeds baked slow until golden.",
   },
 ];
 
