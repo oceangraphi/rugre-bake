@@ -135,7 +135,7 @@ export const PRODUCTS: Product[] = [
     blurb: "Oats, nuts and seeds baked slow until golden. No added sugar.",
   },
   {
-    name: "Harvest Bag — Small",
+    name: "Harvest Small",
     price: "$20.00",
     priceValue: 20.0,
     icon: ShoppingBag,
@@ -143,15 +143,15 @@ export const PRODUCTS: Product[] = [
       "A taste of the farm. Special teas, organic biscuits, organic chocolates and raw honey.",
   },
   {
-    name: "Harvest Bag — Medium",
+    name: "Harvest Medium",
     price: "$50.00",
     priceValue: 50.0,
     icon: ShoppingBag,
     blurb:
-      "The family share. Harvest Bag — Small + special farm sauces, 1 organic wine, mixed nuts and millet & sorghum crisps.",
+      "The family share. Harvest Bag — Small + special farm sauces, 1 organic wine, mixed nuts, millet & sorghum crisps.",
   },
   {
-    name: "Harvest Bag — Large",
+    name: "Harvest Large",
     price: "$100.00",
     priceValue: 100.0,
     icon: ShoppingBag,
