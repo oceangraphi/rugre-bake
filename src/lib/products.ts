@@ -14,6 +14,7 @@ import {
   Soup,
   Pizza,
   Cookie,
+  ShoppingBag,
 } from "lucide-react";
 
 export type Product = {
@@ -132,6 +133,30 @@ export const PRODUCTS: Product[] = [
     priceValue: 5.0,
     icon: Cookie,
     blurb: "Oats, nuts and seeds baked slow until golden. No added sugar.",
+  },
+  {
+    name: "Harvest Bag — Small",
+    price: "$20.00",
+    priceValue: 20.0,
+    icon: ShoppingBag,
+    blurb:
+      "A taste of the farm. Special teas, organic biscuits, organic chocolates and raw honey.",
+  },
+  {
+    name: "Harvest Bag — Medium",
+    price: "$50.00",
+    priceValue: 50.0,
+    icon: ShoppingBag,
+    blurb:
+      "The family share. Harvest Bag — Small + special farm sauces, 1 organic wine, mixed nuts and millet & sorghum crisps.",
+  },
+  {
+    name: "Harvest Bag — Large",
+    price: "$100.00",
+    priceValue: 100.0,
+    icon: ShoppingBag,
+    blurb:
+      "The full harvest. Harvest Bag Medium + 2 organic wines, ground coffees, olives and special meat preserves.",
   },
 ];
 
