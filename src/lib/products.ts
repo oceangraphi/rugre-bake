@@ -136,24 +136,24 @@ export const PRODUCTS: Product[] = [
   },
   {
     name: "Harvest Small",
-    price: "$20.00",
-    priceValue: 20.0,
+    price: "$50.00",
+    priceValue: 50.0,
     icon: ShoppingBag,
     blurb:
-      "A taste of the farm. Special teas, organic biscuits, organic chocolates and raw honey.",
+      "A taste of the farm. Special teas, organic biscuits, organic chocolates, organic flour, olive oil and raw honey.",
   },
   {
     name: "Harvest Medium",
-    price: "$50.00",
-    priceValue: 50.0,
+    price: "$80.00",
+    priceValue: 80.0,
     icon: ShoppingBag,
     blurb:
       "The family share. Harvest Bag — Small + special farm sauces, 1 organic wine, mixed nuts, millet & sorghum crisps.",
   },
   {
     name: "Harvest Large",
-    price: "$100.00",
-    priceValue: 100.0,
+    price: "$150.00",
+    priceValue: 150.0,
     icon: ShoppingBag,
     blurb:
       "The full harvest. Harvest Bag Medium + 2 organic wines, ground coffees, olives and special meat treats.",
