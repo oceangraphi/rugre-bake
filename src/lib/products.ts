@@ -152,8 +152,8 @@ export const PRODUCTS: Product[] = [
   },
   {
     name: "Harvest Large",
-    price: "$150.00",
-    priceValue: 150.0,
+    price: "$200.00",
+    priceValue: 200.0,
     icon: ShoppingBag,
     blurb:
       "The full harvest. Harvest Bag Medium + 2 organic wines, ground coffees, olives and special meat treats.",
