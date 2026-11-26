@@ -15,8 +15,10 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as OrderRouteImport } from './routes/order'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as CareersRouteImport } from './routes/careers'
+import { Route as AccountRouteImport } from './routes/account'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BakeProductIdRouteImport } from './routes/bake.$productId'
 import { Route as ApiSubmitRouteImport } from './routes/api/submit'
 import { Route as ApiCaptchaRouteImport } from './routes/api/captcha'
 
@@ -50,6 +52,11 @@ const CareersRoute = CareersRouteImport.update({
   path: '/careers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
@@ -58,6 +65,11 @@ const AboutRoute = AboutRouteImport.update({
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BakeProductIdRoute = BakeProductIdRouteImport.update({
+  id: '/bake/$productId',
+  path: '/bake/$productId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiSubmitRoute = ApiSubmitRouteImport.update({
@@ -74,6 +86,7 @@ const ApiCaptchaRoute = ApiCaptchaRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/account': typeof AccountRoute
   '/careers': typeof CareersRoute
   '/cart': typeof CartRoute
   '/order': typeof OrderRoute
@@ -82,10 +95,12 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/api/captcha': typeof ApiCaptchaRoute
   '/api/submit': typeof ApiSubmitRoute
+  '/bake/$productId': typeof BakeProductIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/account': typeof AccountRoute
   '/careers': typeof CareersRoute
   '/cart': typeof CartRoute
   '/order': typeof OrderRoute
@@ -94,11 +109,13 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/api/captcha': typeof ApiCaptchaRoute
   '/api/submit': typeof ApiSubmitRoute
+  '/bake/$productId': typeof BakeProductIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/account': typeof AccountRoute
   '/careers': typeof CareersRoute
   '/cart': typeof CartRoute
   '/order': typeof OrderRoute
@@ -107,12 +124,14 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/api/captcha': typeof ApiCaptchaRoute
   '/api/submit': typeof ApiSubmitRoute
+  '/bake/$productId': typeof BakeProductIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/about'
+    | '/account'
     | '/careers'
     | '/cart'
     | '/order'
@@ -121,10 +140,12 @@ export interface FileRouteTypes {
     | '/terms'
     | '/api/captcha'
     | '/api/submit'
+    | '/bake/$productId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/account'
     | '/careers'
     | '/cart'
     | '/order'
@@ -133,10 +154,12 @@ export interface FileRouteTypes {
     | '/terms'
     | '/api/captcha'
     | '/api/submit'
+    | '/bake/$productId'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/account'
     | '/careers'
     | '/cart'
     | '/order'
@@ -145,11 +168,13 @@ export interface FileRouteTypes {
     | '/terms'
     | '/api/captcha'
     | '/api/submit'
+    | '/bake/$productId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AccountRoute: typeof AccountRoute
   CareersRoute: typeof CareersRoute
   CartRoute: typeof CartRoute
   OrderRoute: typeof OrderRoute
@@ -158,6 +183,7 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   ApiCaptchaRoute: typeof ApiCaptchaRoute
   ApiSubmitRoute: typeof ApiSubmitRoute
+  BakeProductIdRoute: typeof BakeProductIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -204,6 +230,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CareersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
@@ -216,6 +249,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bake/$productId': {
+      id: '/bake/$productId'
+      path: '/bake/$productId'
+      fullPath: '/bake/$productId'
+      preLoaderRoute: typeof BakeProductIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/submit': {
@@ -238,6 +278,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AccountRoute: AccountRoute,
   CareersRoute: CareersRoute,
   CartRoute: CartRoute,
   OrderRoute: OrderRoute,
@@ -246,6 +287,7 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   ApiCaptchaRoute: ApiCaptchaRoute,
   ApiSubmitRoute: ApiSubmitRoute,
+  BakeProductIdRoute: BakeProductIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

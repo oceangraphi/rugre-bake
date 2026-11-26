@@ -1,9 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { toast } from "sonner";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { useCart, getProduct } from "@/lib/cart";
+import { useAuth } from "@/lib/auth";
+import { AuthForm } from "@/components/AuthForm";
+import { formatCardNumber, formatExpiry, luhnOk, expiryOk, cvcOk, cardBrand } from "@/lib/card";
 import { ApplePayIcon, GooglePayIcon } from "@/components/PaymentIcons";
 import { FarmCaptcha } from "@/components/FarmCaptcha";
 
@@ -23,6 +26,7 @@ function formatPrice(value: number) {
 
 function CartPage() {
   const { items, count, subtotal, setQty, remove, clear } = useCart();
+  const { account, addOrder, updateProfile, saveCard } = useAuth();
   const [placed, setPlaced] = useState(false);
   const [showCaptcha, setShowCaptcha] = useState(false);
   const pendingOrder = useRef(false);
@@ -34,9 +38,36 @@ function CartPage() {
     collectionTime: "",
     notes: "",
   });
+  const [card, setCard] = useState({ name: "", number: "", expiry: "", cvc: "" });
+  const [useSavedCard, setUseSavedCard] = useState(true);
+  const [payMethod, setPayMethod] = useState<"card" | "applePay" | "googlePay">("card");
+  const [walletSheet, setWalletSheet] = useState<"applePay" | "googlePay" | null>(null);
+  const [walletProcessing, setWalletProcessing] = useState(false);
+
+  // Auto-fill checkout from the signed-in account — only fills fields the
+  // user hasn't already typed into.
+  const prefilled = useRef(false);
+  useEffect(() => {
+    if (!account || prefilled.current) return;
+    prefilled.current = true;
+    setForm((prev) => ({
+      ...prev,
+      name: prev.name || account.name,
+      email: prev.email || account.email,
+      phone: prev.phone || account.phone || "",
+    }));
+    setCard((prev) => ({
+      ...prev,
+      name: prev.name || account.name,
+      expiry: prev.expiry || account.card?.expiry || "",
+    }));
+  }, [account]);
 
   const deliveryFee = subtotal > 0 ? 3.0 : 0;
   const total = subtotal + deliveryFee;
+  const savedCardUsable = useSavedCard && !!account?.card;
+  const paymentLabel =
+    payMethod === "applePay" ? "Apple Pay" : payMethod === "googlePay" ? "Google Pay" : "Card";
 
   const doCheckout = async (captchaToken: string) => {
     if (items.length === 0) return;
@@ -57,6 +88,7 @@ function CartPage() {
           notes: form.notes,
           items: itemsList,
           total: formatPrice(total),
+          payment: paymentLabel,
           captchaToken,
         }),
       });
@@ -64,9 +96,41 @@ function CartPage() {
         const body = await res.json().catch(() => null);
         throw new Error(body?.error || "Server error");
       }
+      // Record the order + contact details on the browser account, if signed in.
+      if (account) {
+        addOrder({
+          id: `RG-${Date.now().toString(36).toUpperCase()}`,
+          date: new Date().toISOString(),
+          total,
+          collection: form.collection,
+          collectionTime: form.collectionTime,
+          payment: paymentLabel,
+          items: items.map((i) => ({ name: i.name, qty: i.qty, price: i.priceValue })),
+        });
+        updateProfile({
+          name: form.name.trim() || account.name,
+          phone: form.phone.trim() || account.phone,
+        });
+        // A card entered at checkout becomes the account's saved card.
+        if (!savedCardUsable && payMethod === "card") {
+          saveCard({
+            brand: cardBrand(card.number),
+            last4: card.number.replace(/\D/g, "").slice(-4),
+            expiry: card.expiry,
+          });
+        }
+      }
       setPlaced(true);
       clear();
-      setForm({ name: "", email: "", phone: "", collection: "Torwa Road", collectionTime: "", notes: "" });
+      setForm({
+        name: "",
+        email: "",
+        phone: "",
+        collection: "Torwa Road",
+        collectionTime: "",
+        notes: "",
+      });
+      setCard({ name: "", number: "", expiry: "", cvc: "" });
       toast.success("Order placed! We'll confirm by email shortly.");
       setTimeout(() => setShowCaptcha(false), 800);
     } catch (err) {
@@ -78,7 +142,41 @@ function CartPage() {
   const onCheckout = (e: React.FormEvent) => {
     e.preventDefault();
     if (items.length === 0) return;
+    setPayMethod("card");
+    // Dev card validation — the card data is checked locally and never
+    // sent to the server or charged. A saved account card needs no entry.
+    if (
+      !savedCardUsable &&
+      (!card.name.trim() || !luhnOk(card.number) || !expiryOk(card.expiry) || !cvcOk(card.cvc))
+    ) {
+      toast.error("Check the card details — something looks off.");
+      return;
+    }
     // Show captcha — order will auto-submit when solved
+    setShowCaptcha(true);
+  };
+
+  // Dummy wallet pay — no real wallet or charge; confirming the fake sheet
+  // runs the same order pipeline (captcha + email) as card checkout.
+  const onWalletPay = (method: "applePay" | "googlePay") => {
+    if (
+      !form.name.trim() ||
+      !form.email.trim() ||
+      !form.phone.trim() ||
+      !form.collectionTime.trim()
+    ) {
+      toast.error("Fill in your details first, then pay with a wallet.");
+      return;
+    }
+    setWalletSheet(method);
+  };
+
+  const confirmWalletPay = async () => {
+    setWalletProcessing(true);
+    await new Promise((r) => setTimeout(r, 900)); // simulated processing
+    setWalletProcessing(false);
+    setPayMethod(walletSheet ?? "card");
+    setWalletSheet(null);
     setShowCaptcha(true);
   };
 
@@ -252,128 +350,330 @@ function CartPage() {
                   </div>
                 </div>
 
-                {/* Form */}
-                <form onSubmit={onCheckout} className="space-y-6" noValidate>
-                  <div>
-                    <label
-                      htmlFor="name"
-                      className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
-                    >
-                      Full Name
-                    </label>
-                    <input
-                      id="name"
-                      type="text"
-                      required
-                      value={form.name}
-                      onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      className="w-full bg-transparent border-b border-foreground py-3 text-base focus:outline-none focus:border-b-2"
-                    />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="email"
-                      className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
-                    >
-                      Email
-                    </label>
-                    <input
-                      id="email"
-                      type="email"
-                      required
-                      value={form.email}
-                      onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      className="w-full bg-transparent border-b border-foreground py-3 text-base focus:outline-none focus:border-b-2"
-                    />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="phone"
-                      className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
-                    >
-                      Phone
-                    </label>
-                    <input
-                      id="phone"
-                      type="tel"
-                      required
-                      value={form.phone}
-                      onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                      className="w-full bg-transparent border-b border-foreground py-3 text-base focus:outline-none focus:border-b-2"
-                    />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="collection"
-                      className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
-                    >
-                      Collection Point
-                    </label>
-                    <select
-                      id="collection"
-                      value={form.collection}
-                      onChange={(e) => setForm({ ...form, collection: e.target.value })}
-                      className="w-full bg-transparent border-b border-foreground py-3 text-base focus:outline-none focus:border-b-2"
-                    >
-                      <option>Torwa Road</option>
-                      <option>Mandara Park</option>
-                      <option>Kwashava</option>
-                      <option>Home Delivery</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="collectionTime"
-                      className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
-                    >
-                      Collection Time
-                    </label>
-                    <input
-                      id="collectionTime"
-                      type="time"
-                      required
-                      value={form.collectionTime}
-                      onChange={(e) => setForm({ ...form, collectionTime: e.target.value })}
-                      className="w-full bg-transparent border-b border-foreground py-3 text-base focus:outline-none focus:border-b-2"
-                    />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="notes"
-                      className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
-                    >
-                      Notes (optional)
-                    </label>
-                    <textarea
-                      id="notes"
-                      rows={2}
-                      value={form.notes}
-                      onChange={(e) => setForm({ ...form, notes: e.target.value })}
-                      className="w-full bg-transparent border-b border-foreground py-3 text-base focus:outline-none focus:border-b-2 resize-none"
-                    />
-                  </div>
-
-                  <FarmCaptcha active={showCaptcha} onVerified={doCheckout} />
-
-                  <button
-                    type="submit"
-                    disabled={showCaptcha}
-                    className="w-full bg-foreground text-background px-6 py-4 text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-foreground/85 transition-colors disabled:opacity-50"
-                  >
-                    Place Order · {formatPrice(total)}
-                  </button>
-                  <div className="flex items-center justify-center gap-2">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                      Order confirmation sent by email.
+                {/* Checkout requires an account — sign in or create one here */}
+                {!account ? (
+                  <div className="space-y-5 border-t border-border pt-6">
+                    <p className="text-sm text-muted-foreground">
+                      Sign in or create an account to place your order. Quick and free — it saves
+                      your details and order history in this browser.
                     </p>
-                    <ApplePayIcon className="w-5 h-5 text-foreground" />
-                    <GooglePayIcon className="w-5 h-5 text-foreground" />
+                    <AuthForm />
                   </div>
-                </form>
+                ) : (
+                  /* Form */
+                  <form onSubmit={onCheckout} className="space-y-6" noValidate>
+                    <div>
+                      <label
+                        htmlFor="name"
+                        className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
+                      >
+                        Full Name
+                      </label>
+                      <input
+                        id="name"
+                        type="text"
+                        required
+                        value={form.name}
+                        onChange={(e) => setForm({ ...form, name: e.target.value })}
+                        className="w-full bg-transparent border-b border-foreground py-3 text-base focus:outline-none focus:border-b-2"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="email"
+                        className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
+                      >
+                        Email
+                      </label>
+                      <input
+                        id="email"
+                        type="email"
+                        required
+                        value={form.email}
+                        onChange={(e) => setForm({ ...form, email: e.target.value })}
+                        className="w-full bg-transparent border-b border-foreground py-3 text-base focus:outline-none focus:border-b-2"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="phone"
+                        className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
+                      >
+                        Phone
+                      </label>
+                      <input
+                        id="phone"
+                        type="tel"
+                        required
+                        value={form.phone}
+                        onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                        className="w-full bg-transparent border-b border-foreground py-3 text-base focus:outline-none focus:border-b-2"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="collection"
+                        className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
+                      >
+                        Collection Point
+                      </label>
+                      <select
+                        id="collection"
+                        value={form.collection}
+                        onChange={(e) => setForm({ ...form, collection: e.target.value })}
+                        className="w-full bg-transparent border-b border-foreground py-3 text-base focus:outline-none focus:border-b-2"
+                      >
+                        <option>Torwa Road</option>
+                        <option>Mandara Park</option>
+                        <option>Kwashava</option>
+                        <option>Home Delivery</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="collectionTime"
+                        className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
+                      >
+                        Collection Time
+                      </label>
+                      <input
+                        id="collectionTime"
+                        type="time"
+                        required
+                        value={form.collectionTime}
+                        onChange={(e) => setForm({ ...form, collectionTime: e.target.value })}
+                        className="w-full bg-transparent border-b border-foreground py-3 text-base focus:outline-none focus:border-b-2"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="notes"
+                        className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
+                      >
+                        Notes (optional)
+                      </label>
+                      <textarea
+                        id="notes"
+                        rows={2}
+                        value={form.notes}
+                        onChange={(e) => setForm({ ...form, notes: e.target.value })}
+                        className="w-full bg-transparent border-b border-foreground py-3 text-base focus:outline-none focus:border-b-2 resize-none"
+                      />
+                    </div>
+
+                    {/* Payment — dev only, card data never leaves the browser */}
+                    <div className="border-t border-border pt-6 space-y-5">
+                      <div className="flex justify-between items-center">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+                          Payment
+                        </p>
+                        <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
+                          Dev mode — nothing is charged
+                        </p>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-3">
+                        <button
+                          type="button"
+                          onClick={() => onWalletPay("applePay")}
+                          className="flex items-center justify-center gap-2 bg-foreground text-background px-4 py-4 text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-foreground/85 transition-colors"
+                        >
+                          <ApplePayIcon className="w-8 h-5" />
+                          Pay
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onWalletPay("googlePay")}
+                          className="flex items-center justify-center gap-2 bg-foreground text-background px-4 py-4 text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-foreground/85 transition-colors"
+                        >
+                          <GooglePayIcon className="w-8 h-5" />
+                          Pay
+                        </button>
+                      </div>
+
+                      <div className="flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.22em] text-muted-foreground">
+                        <span className="flex-1 border-t border-border" />
+                        or pay with card
+                        <span className="flex-1 border-t border-border" />
+                      </div>
+
+                      {account?.card && useSavedCard ? (
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center border border-foreground px-4 py-3 font-mono text-sm">
+                            <span>
+                              {account.card.brand} ···· {account.card.last4}
+                            </span>
+                            <span className="text-muted-foreground">{account.card.expiry}</span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setUseSavedCard(false)}
+                            className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground hover:text-foreground transition-colors"
+                          >
+                            Use a different card
+                          </button>
+                        </div>
+                      ) : (
+                        <>
+                          {account?.card && (
+                            <button
+                              type="button"
+                              onClick={() => setUseSavedCard(true)}
+                              className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground hover:text-foreground transition-colors"
+                            >
+                              Use saved card · {account.card.brand} ···· {account.card.last4}
+                            </button>
+                          )}
+                          <div>
+                            <label
+                              htmlFor="cardName"
+                              className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
+                            >
+                              Name on Card
+                            </label>
+                            <input
+                              id="cardName"
+                              type="text"
+                              required
+                              autoComplete="cc-name"
+                              value={card.name}
+                              onChange={(e) => setCard({ ...card, name: e.target.value })}
+                              className="w-full bg-transparent border-b border-foreground py-3 text-base focus:outline-none focus:border-b-2"
+                            />
+                          </div>
+                          <div>
+                            <label
+                              htmlFor="cardNumber"
+                              className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
+                            >
+                              Card Number
+                            </label>
+                            <input
+                              id="cardNumber"
+                              type="text"
+                              required
+                              inputMode="numeric"
+                              autoComplete="cc-number"
+                              placeholder="4242 4242 4242 4242"
+                              value={card.number}
+                              onChange={(e) =>
+                                setCard({ ...card, number: formatCardNumber(e.target.value) })
+                              }
+                              className="w-full bg-transparent border-b border-foreground py-3 text-base font-mono focus:outline-none focus:border-b-2"
+                            />
+                          </div>
+                          <div className="grid grid-cols-2 gap-4">
+                            <div>
+                              <label
+                                htmlFor="cardExpiry"
+                                className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
+                              >
+                                Expiry
+                              </label>
+                              <input
+                                id="cardExpiry"
+                                type="text"
+                                required
+                                inputMode="numeric"
+                                autoComplete="cc-exp"
+                                placeholder="MM/YY"
+                                value={card.expiry}
+                                onChange={(e) =>
+                                  setCard({ ...card, expiry: formatExpiry(e.target.value) })
+                                }
+                                className="w-full bg-transparent border-b border-foreground py-3 text-base font-mono focus:outline-none focus:border-b-2"
+                              />
+                            </div>
+                            <div>
+                              <label
+                                htmlFor="cardCvc"
+                                className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
+                              >
+                                CVC
+                              </label>
+                              <input
+                                id="cardCvc"
+                                type="text"
+                                required
+                                inputMode="numeric"
+                                autoComplete="cc-csc"
+                                placeholder="123"
+                                maxLength={4}
+                                value={card.cvc}
+                                onChange={(e) =>
+                                  setCard({ ...card, cvc: e.target.value.replace(/\D/g, "") })
+                                }
+                                className="w-full bg-transparent border-b border-foreground py-3 text-base font-mono focus:outline-none focus:border-b-2"
+                              />
+                            </div>
+                          </div>
+                        </>
+                      )}
+                    </div>
+
+                    <FarmCaptcha active={showCaptcha} onVerified={doCheckout} />
+
+                    <button
+                      type="submit"
+                      disabled={showCaptcha}
+                      className="w-full bg-foreground text-background px-6 py-4 text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-foreground/85 transition-colors disabled:opacity-50"
+                    >
+                      Place Order · {formatPrice(total)}
+                    </button>
+                    <div className="flex items-center justify-center gap-2">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                        Order confirmation sent by email.
+                      </p>
+                      <ApplePayIcon className="w-5 h-5 text-foreground" />
+                      <GooglePayIcon className="w-5 h-5 text-foreground" />
+                    </div>
+                  </form>
+                )}
               </div>
             </div>
           </div>
         </section>
+      )}
+
+      {/* Dummy wallet sheet — dev only, nothing is charged */}
+      {walletSheet && (
+        <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-foreground/50 backdrop-blur-sm">
+          <div className="bg-background border border-foreground w-full sm:max-w-sm p-6 space-y-5">
+            <div className="flex items-center justify-between">
+              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+                Rugre Bakery
+              </p>
+              {walletSheet === "applePay" ? (
+                <ApplePayIcon className="w-8 h-5" />
+              ) : (
+                <GooglePayIcon className="w-8 h-5" />
+              )}
+            </div>
+            <div className="flex justify-between font-mono text-sm border-t border-border pt-4">
+              <span className="text-muted-foreground uppercase tracking-wider">Total</span>
+              <span>{formatPrice(total)}</span>
+            </div>
+            <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
+              Simulated {walletSheet === "applePay" ? "Apple Pay" : "Google Pay"} — no card is
+              charged.
+            </p>
+            <button
+              type="button"
+              onClick={confirmWalletPay}
+              disabled={walletProcessing}
+              className="w-full bg-foreground text-background px-6 py-4 text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-foreground/85 transition-colors disabled:opacity-50"
+            >
+              {walletProcessing ? "Processing…" : `Pay ${formatPrice(total)}`}
+            </button>
+            <button
+              type="button"
+              onClick={() => setWalletSheet(null)}
+              className="w-full font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
       )}
 
       <SiteFooter />

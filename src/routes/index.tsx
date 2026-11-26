@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ContactSection } from "@/components/ContactSection";
@@ -174,21 +174,32 @@ function Index() {
               const Icon = p.icon;
               return (
                 <article key={p.name} className="group hover-grow">
-                  <div className="aspect-square overflow-hidden bg-muted mb-5 flex items-center justify-center">
-                    <Icon strokeWidth={1.25} className="w-24 h-24 text-foreground" aria-hidden />
-                  </div>
-                  <div className="flex items-baseline justify-between gap-4 mb-2">
-                    <h3 className="font-display font-bold text-2xl tracking-tight">{p.name}</h3>
-                    <span className="font-mono text-xs text-muted-foreground whitespace-nowrap">
-                      {p.price}
-                    </span>
-                  </div>
-                  <p className="text-sm text-muted-foreground leading-relaxed max-w-[40ch]">
-                    {p.blurb}
-                  </p>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground mt-3">
-                    Item · 0{i + 1}
-                  </p>
+                  <Link
+                    to="/bake/$productId"
+                    params={{ productId: p.id }}
+                    className="block"
+                    aria-label={p.name}
+                  >
+                    <div className="aspect-square overflow-hidden bg-muted mb-5 flex items-center justify-center">
+                      <Icon
+                        strokeWidth={1.25}
+                        className="w-24 h-24 text-foreground group-hover:scale-110 transition-transform duration-500"
+                        aria-hidden
+                      />
+                    </div>
+                    <div className="flex items-baseline justify-between gap-4 mb-2">
+                      <h3 className="font-display font-bold text-2xl tracking-tight">{p.name}</h3>
+                      <span className="font-mono text-xs text-muted-foreground whitespace-nowrap">
+                        {p.price}
+                      </span>
+                    </div>
+                    <p className="text-sm text-muted-foreground leading-relaxed max-w-[40ch]">
+                      {p.blurb}
+                    </p>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground mt-3">
+                      Item · 0{i + 1}
+                    </p>
+                  </Link>
                 </article>
               );
             })}

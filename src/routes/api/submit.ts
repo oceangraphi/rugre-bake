@@ -55,7 +55,10 @@ function looksLikeRealWord(word: string): boolean {
 }
 
 function isGibberish(text: string): boolean {
-  const words = text.trim().split(/\s+/).filter((w) => w.length > 0);
+  const words = text
+    .trim()
+    .split(/\s+/)
+    .filter((w) => w.length > 0);
   if (words.length === 0) return true;
 
   const suspicious = words.filter((w) => !looksLikeRealWord(w));
@@ -66,7 +69,10 @@ function isGibberish(text: string): boolean {
 }
 
 function wordCount(text: string): number {
-  return text.trim().split(/\s+/).filter((w) => w.length > 0).length;
+  return text
+    .trim()
+    .split(/\s+/)
+    .filter((w) => w.length > 0).length;
 }
 
 export const Route = createFileRoute("/api/submit")({
@@ -86,6 +92,7 @@ export const Route = createFileRoute("/api/submit")({
           coverLetter = "",
           items = "",
           total = "",
+          payment = "",
           message = "",
           captchaToken = "",
         } = data as Record<string, string>;
@@ -111,7 +118,10 @@ export const Route = createFileRoute("/api/submit")({
           }
           if (isGibberish(message)) {
             return Response.json(
-              { error: "Your message doesn't look like real text. Please write in complete sentences." },
+              {
+                error:
+                  "Your message doesn't look like real text. Please write in complete sentences.",
+              },
               { status: 400 },
             );
           }
@@ -142,6 +152,7 @@ export const Route = createFileRoute("/api/submit")({
         if (items)
           fields.push(`<p><strong>Items:</strong><br/>${items.replace(/\n/g, "<br/>")}</p>`);
         if (total) fields.push(`<p><strong>Total:</strong> ${total}</p>`);
+        if (payment) fields.push(`<p><strong>Payment:</strong> ${payment}</p>`);
         if (notes)
           fields.push(`<p><strong>Notes:</strong><br/>${notes.replace(/\n/g, "<br/>")}</p>`);
         if (coverLetter)

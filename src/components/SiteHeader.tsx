@@ -1,8 +1,11 @@
 import { Link, useLocation } from "@tanstack/react-router";
+import { UserRound } from "lucide-react";
 import { useCart } from "@/lib/cart";
+import { useAuth } from "@/lib/auth";
 
 export function SiteHeader() {
   const { count } = useCart();
+  const { account } = useAuth();
   const location = useLocation();
   const isHome = location.pathname === "/";
   const showCart = !isHome;
@@ -44,6 +47,15 @@ export function SiteHeader() {
               )}
             </Link>
           )}
+          <Link
+            to="/account"
+            className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <UserRound className="w-4 h-4" strokeWidth={1.5} aria-hidden />
+            <span className="hidden sm:inline max-w-[10ch] truncate">
+              {account ? account.name.split(" ")[0] : "Account"}
+            </span>
+          </Link>
           <Link
             to="/order"
             className="bg-foreground text-background px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.22em] hover:bg-foreground/80 transition-colors"
