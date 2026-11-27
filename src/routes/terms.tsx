@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { useLanguage } from "@/lib/language";
+import { translations } from "@/lib/translations";
 
 export const Route = createFileRoute("/terms")({
   head: () => ({
@@ -22,59 +24,47 @@ export const Route = createFileRoute("/terms")({
 });
 
 function TermsPage() {
+  const { language } = useLanguage();
+  const t = translations[language].legal;
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
       <main className="max-w-3xl mx-auto px-6 py-24 md:py-32">
         <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-6">
-          Legal
+          {t.badge}
         </p>
         <h1 className="font-display font-black text-5xl md:text-7xl tracking-[-0.05em] leading-[0.9] mb-12">
-          TERMS OF
+          {t.termsHeadingA}
           <br />
-          SERVICE.
+          {t.termsHeadingB}
         </h1>
         <div className="space-y-8 text-foreground/80 leading-relaxed">
-          <p>
-            By placing an order with Rugre Bakery — in-store, by phone, or online — you agree to the
-            following terms. We've kept them plain and honest, like our bread.
-          </p>
+          <p>{t.termsIntro}</p>
 
-          <Section title="Orders & availability">
-            All products are baked in small batches and subject to daily availability. We reserve
-            the right to refuse or refund orders we cannot fulfill.
-          </Section>
-
-          <Section title="Pricing">
-            Prices are displayed in local currency and include applicable taxes. We may adjust
-            prices seasonally based on the cost of organic ingredients.
-          </Section>
-
-          <Section title="Delivery & collection">
-            Delivery windows are best-effort and depend on weather, traffic, and the bake schedule.
-            For click & collect orders, we hold your bag for up to 4 hours after the chosen pickup
-            time.
-          </Section>
-
-          <Section title="Allergens">
-            Our kitchen handles wheat, rye, dairy, eggs and nuts. While we follow strict procedures,
-            we cannot guarantee zero cross-contact. Please check the allergen note on each product
-            page.
-          </Section>
-
-          <Section title="Refunds">
-            If anything you receive isn't fresh or doesn't match your order, write to us within 24
-            hours and we'll make it right — a replacement, store credit, or refund. Your choice.
-          </Section>
-
-          <Section title="Liability">
-            Our liability is limited to the value of the order placed. Nothing in these terms limits
-            rights you may have under applicable consumer law.
-          </Section>
+          {t.termsSections.map((s) => (
+            <Section key={s.title} title={s.title}>
+              {s.body}
+              {s.email && (
+                <>
+                  {" "}
+                  <a href={`mailto:${s.email}`} className="underline">
+                    {s.email}
+                  </a>
+                  .
+                </>
+              )}
+            </Section>
+          ))}
 
           <p className="font-mono text-xs text-muted-foreground pt-8 border-t border-border">
-            Last updated:{" "}
-            {new Date().toLocaleDateString("en-US", { year: "numeric", month: "long" })}
+            {t.lastUpdated.replace(
+              "{x}",
+              new Date().toLocaleDateString(language === "sn" ? "sn-ZW" : "en-US", {
+                year: "numeric",
+                month: "long",
+              }),
+            )}
           </p>
         </div>
       </main>

@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { useLanguage } from "@/lib/language";
+import { translations } from "@/lib/translations";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
@@ -21,58 +23,47 @@ export const Route = createFileRoute("/privacy")({
 });
 
 function PrivacyPage() {
+  const { language } = useLanguage();
+  const t = translations[language].legal;
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
       <main className="max-w-3xl mx-auto px-6 py-24 md:py-32">
         <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-6">
-          Legal
+          {t.badge}
         </p>
         <h1 className="font-display font-black text-5xl md:text-7xl tracking-[-0.05em] leading-[0.9] mb-12">
-          PRIVACY
+          {t.privacyHeadingA}
           <br />
-          POLICY.
+          {t.privacyHeadingB}
         </h1>
         <div className="prose-style space-y-8 text-foreground/80 leading-relaxed">
-          <p>
-            At Rugre Bakery, we believe trust is the most important ingredient. This policy explains
-            what information we collect when you visit our shops, order online, or sign up for our
-            newsletter — and how we protect it.
-          </p>
+          <p>{t.privacyIntro}</p>
 
-          <Section title="What we collect">
-            When you place an order or create an account, we collect your name, contact details,
-            delivery address, and order history. For drive-thru and in-store visits we don't track
-            you personally.
-          </Section>
-
-          <Section title="How we use it">
-            To bake and deliver your order, to send order confirmations, to follow up on questions,
-            and — only if you opt in — to send occasional news about seasonal bakes.
-          </Section>
-
-          <Section title="What we never do">
-            We do not sell your data. We do not share it with advertisers. We do not store payment
-            card numbers on our servers — payments are handled by trusted processors.
-          </Section>
-
-          <Section title="Your rights">
-            You may request a copy of your data, ask us to correct it, or delete your account at any
-            time by writing to{" "}
-            <a href="mailto:hello@rugre.bakery" className="underline">
-              hello@rugre.bakery
-            </a>
-            .
-          </Section>
-
-          <Section title="Cookies">
-            We use only the cookies required to make our site work, plus anonymous analytics to
-            understand which loaves you love.
-          </Section>
+          {t.privacySections.map((s) => (
+            <Section key={s.title} title={s.title}>
+              {s.body}
+              {s.email && (
+                <>
+                  {" "}
+                  <a href={`mailto:${s.email}`} className="underline">
+                    {s.email}
+                  </a>
+                  .
+                </>
+              )}
+            </Section>
+          ))}
 
           <p className="font-mono text-xs text-muted-foreground pt-8 border-t border-border">
-            Last updated:{" "}
-            {new Date().toLocaleDateString("en-US", { year: "numeric", month: "long" })}
+            {t.lastUpdated.replace(
+              "{x}",
+              new Date().toLocaleDateString(language === "sn" ? "sn-ZW" : "en-US", {
+                year: "numeric",
+                month: "long",
+              }),
+            )}
           </p>
         </div>
       </main>

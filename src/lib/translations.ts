@@ -11,6 +11,8 @@ type CareersRole = {
 
 type CareersGroups = { group: string; items: CareersRole[] }[];
 
+type LegalSection = { title: string; body: string; email?: string };
+
 const en = {
   nav: {
     products: "Products",
@@ -827,6 +829,67 @@ const en = {
       },
     ],
   },
+  legal: {
+    badge: "Legal",
+    termsHeadingA: "TERMS OF",
+    termsHeadingB: "SERVICE.",
+    termsIntro:
+      "By placing an order with Rugre Bakery — in-store, by phone, or online — you agree to the following terms. We've kept them plain and honest, like our bread.",
+    termsSections: [
+      {
+        title: "Orders & availability",
+        body: "All products are baked in small batches and subject to daily availability. We reserve the right to refuse or refund orders we cannot fulfill.",
+      },
+      {
+        title: "Pricing",
+        body: "Prices are displayed in local currency and include applicable taxes. We may adjust prices seasonally based on the cost of organic ingredients.",
+      },
+      {
+        title: "Delivery & collection",
+        body: "Delivery windows are best-effort and depend on weather, traffic, and the bake schedule. For click & collect orders, we hold your bag for up to 4 hours after the chosen pickup time.",
+      },
+      {
+        title: "Allergens",
+        body: "Our kitchen handles wheat, rye, dairy, eggs and nuts. While we follow strict procedures, we cannot guarantee zero cross-contact. Please check the allergen note on each product page.",
+      },
+      {
+        title: "Refunds",
+        body: "If anything you receive isn't fresh or doesn't match your order, write to us within 24 hours and we'll make it right — a replacement, store credit, or refund. Your choice.",
+      },
+      {
+        title: "Liability",
+        body: "Our liability is limited to the value of the order placed. Nothing in these terms limits rights you may have under applicable consumer law.",
+      },
+    ] as LegalSection[],
+    privacyHeadingA: "PRIVACY",
+    privacyHeadingB: "POLICY.",
+    privacyIntro:
+      "At Rugre Bakery, we believe trust is the most important ingredient. This policy explains what information we collect when you visit our shops, order online, or sign up for our newsletter — and how we protect it.",
+    privacySections: [
+      {
+        title: "What we collect",
+        body: "When you place an order or create an account, we collect your name, contact details, delivery address, and order history. For drive-thru and in-store visits we don't track you personally.",
+      },
+      {
+        title: "How we use it",
+        body: "To bake and deliver your order, to send order confirmations, to follow up on questions, and — only if you opt in — to send occasional news about seasonal bakes.",
+      },
+      {
+        title: "What we never do",
+        body: "We do not sell your data. We do not share it with advertisers. We do not store payment card numbers on our servers — payments are handled by trusted processors.",
+      },
+      {
+        title: "Your rights",
+        body: "You may request a copy of your data, ask us to correct it, or delete your account at any time by writing to",
+        email: "hello@rugre.bakery",
+      },
+      {
+        title: "Cookies",
+        body: "We use only the cookies required to make our site work, plus anonymous analytics to understand which loaves you love.",
+      },
+    ] as LegalSection[],
+    lastUpdated: "Last updated: {x}",
+  },
 };
 
 const sn: typeof en = {
@@ -850,7 +913,7 @@ const sn: typeof en = {
     legal: "Zvemitemo",
     privacy: "Mutemo wekuvanzika",
     terms: "Mitemo yeSevhisi",
-    motto: "Takawanikidza nerukudzo. Takabika nemwoyo murefu.",
+    motto: "Chakavambwa nerukudzo. Chikabikwa nemwoyo murefu.",
   },
   home: {
     badge: "Kubva 2014 · Chikafu Che-Organic",
@@ -878,7 +941,7 @@ const sn: typeof en = {
     servHeadingB: "DZEKUCHIWANA",
     servHeadingC: "chichiri kupisa.",
     servBody:
-      "Yakavakirwa pamashandisiro ako chaiwo. Odha nefoni, pfuura nedrive-thru, kana muka uwanikidze bhegi pagonhi.",
+      "Tinosvikira kwese kauri. Odha nefoni, pfuura nedrive-thru, kana muka uwanikidze bhegi pagonhi.",
     services: [
       {
         tag: "01 / Odha Usati",
@@ -899,16 +962,16 @@ const sn: typeof en = {
     saidLabel: "Chikamu (03) — Zvakanzi nenharaunda",
     testimonials: [
       {
-        q: "Goko rechingwa chepuraizi ndingafamba guta rose nokuda naro. Unonzwa nguva mukati.",
+        q: "Chingwa chepurazi ndingafamba guta rose ndichitsvaga. Chinopa hutano.",
         who: "Léa M., mutengi kubva 2019",
       },
       {
-        q: "Tinopfuura nedrive-thru tichienda kuchikoro Chishanu neChishanu. Vana vanokumbira macroissants ealmondi nezita.",
+        q: "Tinopfuura nedrive-thru tichienda kuchikoro neChishanu. Vana vanokumbira macroissants e almond nezita.",
         who: "Mhuri yaMontana",
       },
       {
-        q: "Mukaka wavo nemachingwa emangwanani zvabvisa kushanya kumatore matatu.",
-        who: "Daniel R., muvakidzani",
+        q: "Mukaka wavo nechingwa hawuzoshanyire zvitoro zvakawandawanda kaviri katatu.",
+        who: "Moses R., Shamwari Vhileji",
       },
     ],
     locLabel: "Chikamu (04) — Nzvimbo",
@@ -951,12 +1014,12 @@ const sn: typeof en = {
       blurb: "Mukaka mumbishi, usina kuvhenganiswa, wemombe dzinofura sora rakanaka.",
     },
     "artisan-yogurts": {
-      name: "MaYoghurt epaMusha",
+      name: "MaYoghurt eRugre",
       blurb:
         "Mayoghurt emagadziriro maduku — vanilla, berries dzemusango, uchi neoat, mango nepassionfruit.",
     },
     "artisan-sandwiches": {
-      name: "Masandwichi epaMusha",
+      name: "Masandwichi eRugre",
       blurb: "Nyama yemhando yekare nemuriwo mutsva pabaguette itsva.",
     },
     "fresh-pressed-juice": {
@@ -970,7 +1033,7 @@ const sn: typeof en = {
     "garden-salads": {
       name: "Saladhi yeBindu",
       blurb:
-        "Muriwo yenguva nemadhirisingi emumba — peri-peri neuchi, lemon-tahini, muto wemadinga.",
+        "Muriwo wanhasi nemaSalati dhiresingi eRugre — peri-peri neuchi, lemon-tahini, oyiri yenzungu dzakakangwa.",
     },
     "organic-honey": {
       name: "Huchi Hwe-Organic",
@@ -1009,12 +1072,12 @@ const sn: typeof en = {
     "harvest-medium": {
       name: "Koho Yepakati",
       blurb:
-        "Yemhuri yose. Koho Diki + masosi epamusoro epa-musha, waini 1 ye-organic, natsi dzakasanganiswa, crisps demhunga nemapfunde.",
+        "Koho Diki + masosi epamusoro e papurazi, waini 1 ye-organic, natsi dzakasanganiswa, crisps dzemhunga nemapfunde.",
     },
     "harvest-large": {
       name: "Koho Huru",
       blurb:
-        "Koho rose. Koho Yepakati + waini 2 ye-organic, kofi yekukuya, olives nezvinonaka zvenyama.",
+        "Koho rose. Koho Yepakati + waini 2 ye-organic, kofi yekukuya, olive oyiri ye-organic nezvinonaka zvenyama.",
     },
   } as Record<string, { name: string; blurb: string }>,
   order: {
@@ -1034,9 +1097,9 @@ const sn: typeof en = {
   },
   contact: {
     label: "Chikamu (05) — Bata",
-    headingA: "TAURA",
-    headingB: "mhoro.",
-    body: "Kutengesa zvakawanda, maitambo, press, kana kutaurirana nezvehupfu — titumire meseji uye tinokupindura tisati tabika chimwe chingwa.",
+    headingA: "TIKWA",
+    headingB: "ZISE.",
+    body: "Chingwa chakawanda, misangano, press, kana kutaurirana nezvegorosi — titumire meseji uye tinokupindura tisati tabika chimwe chingwa.",
     name: "Zita",
     email: "Iimeyili",
     message: "Meseji",
@@ -1282,13 +1345,13 @@ const sn: typeof en = {
       },
       {
         tag: "03",
-        title: "Maoko, Kwete Machines",
+        title: "Maoko, Kwete Mushina",
         body: "Chingwa chedu chinoumbwa nevanhu, kwete maindasitiri. Tinoshandisa vanhu vanodarika 3,000 munyaya yose nekuti tinovimba kuti upenyu ndicho chinhu chakakosha chatingabike.",
       },
       {
         tag: "04",
         title: "Takamira muChinhoyi",
-        body: "Takakura pano. Takagara pano. Guta rakapa muriwo repuraizi redu rekutanga richiri kupa oveni yedu huru. Kuwedzera kwakambomborega kurega musha.",
+        body: "Takatanga muno. Guta rakatitsigira pamavambo richiri kupa oveni yedu huru rutsigiro. Kukura kwebhizimusi hazvirevi kubvapamusha.",
       },
     ],
     peopleLabel: "Chikamu (03) — Maoko",
@@ -1297,15 +1360,15 @@ const sn: typeof en = {
     peopleBody1:
       "Chingwa cheRugre chinopfuura nemaoko mazhinji chisati chasvika kune yako. Murimi anodyara gorosi. Mukuyi anokuya hupfu. Mubiki anoumba chingwa nenguva dza 4am. Mutyairi anochitakura kuKaunta yako zuva risati rabuda.",
     peopleBody2:
-      "Vanhu vanodarika zviuru zvitatu vanowana upenyu nechingwa ichi — uye tinovaziva vazhinji nezita. Budiriro yanga irisi chinangwa. Kupa vanhu chikafu, nekupa chikafu vanhu vanovapa chikafu, ndicho chaive.",
+      "Vanhu vanodarika zviuru zvitatu vanowana upenyu nechingwa ichi — uye tinovaziva vazhinji nezita. Budiriro changa chisiri chinangwa. Kupa vanhu chikafu, nekupa chikafu vanhu vanovapa chikafu, ndicho chaive.",
     peopleRoles: "Varimi · Vakuyi · Vabiki · Madhiraivha · Vashandi vekaunta · Mapoka emhando",
     mastersLabel: "Chikamu (04) — Nyanzvi",
     mastersHeadingA: "VARO",
     mastersHeadingB: "18.",
     mastersBody1:
-      "Rugre yakasimudzira mabhizimisi gumi nesere — maduku nehuru — kuti ape zvigadzirwa nemasevhisi zvinoitisa kuti brand redu rifambe zvakanaka. Kubva kuvagadziri vezvikafu zve-organic kusvika kuvarombo vematekinorodhi nenhau, mumwe nomumwe anoshanda ove wega pasi pema standards edu.",
+      "Rugre yakasimudzira mabhizimisi gumi nesere — maduku nemakuru — kuti vape zvigadzirwa nemasevhisi zvinoitisa kuti brand redu rifambe zvakanaka. Kubva kuvagadziri vezvikafu zve-organic kusvika kuvarongi vematekinorojii, vamwe nevamwe vanoshanda vega pasi pema standards edu.",
     mastersBody2:
-      "Hatitengi. Hatigi. Tinovasarudza, tinovavimba, uye tinovaisa pazvinokoshesa zvimwe zvatinovakirwa. Gumi nesere vakawana chigaro — uye gonhi rinoramba rakavhura kune anotevera anoita cut.",
+      "Vanozvimirira. Tinovasarudza nekuda kwekugona, tinovavimba, uye tinovaisa pazvinokoshesa zvimwe zvatakavakirwa-zvevhu. Gumi nesere vakawana chigaro mubhizimusi — uye gonhi rinoramba rakavhurika kune anotevera anokunda.",
     mastersRoles:
       "Zvigadzirwa zve-organic · Kukuya · Kurongedza · Kuendesa · Matekinorodhi · Innovation",
     ctaA: "RAVIRA",
@@ -1338,12 +1401,12 @@ const sn: typeof en = {
     apply: "Nyorera →",
     benefitsLabel: "Chikamu (02) — Zvibuwo neBenefits",
     benefitsHeadingA: "TINOKU",
-    benefitsHeadingB: "TARISANI,",
-    benefitsHeadingC: "kwakazara.",
+    benefitsHeadingB: "CHENGETA,",
+    benefitsHeadingC: "iwe nemhuri.",
     benefitsBody:
       "Hutano, zororo, mari yekudzidza, nechingwa chamangwanani chawakabatsira kubika. Package yakazara, pasina mavara maduku.",
     applyLabel: "Chikamu (03) — Ita Application",
-    applyHeadingA: "TUMA",
+    applyHeadingA: "TUMIRA",
     applyHeadingB: "CV yako.",
     applyBody:
       "Zadza fomu uye ubatanidze CV yako. Tinoverenga application yega yega uye tinopindura mukati memavhiki maviri.",
@@ -1375,7 +1438,7 @@ const sn: typeof en = {
         group: "Hunhu neDziviriro",
         items: [
           {
-            title: "Muhofisi weHunhu hweChikafu",
+            title: "Mukuru we Quality Assurance",
             summary: "Anotarisa hunhu hwezvigadzirwa mubhekari nemutsara wekugadzira chikafu.",
             responsibilities: [
               "Kuongorora zvakabikwa nezvikafu zvakarongedzwa",
@@ -1613,17 +1676,17 @@ const sn: typeof en = {
       {
         tag: "01",
         title: "Hutano",
-        body: "Inishuwarenzi yakazara yezvekurapa, mazino neziso kwauri nevamuri wako.",
+        body: "Inishuwarenzi yakazara yezvekurapwa, mazino nemaziso zvemhuri yako.",
       },
       {
         tag: "02",
         title: "Zororo Rinobhadharwa",
-        body: "Mazuva mazhinji ezororo, mazuva ehuvere, nephabhiraki holidei dzinobhadharwa kuti uzorore.",
+        body: "Mazuva mazhinji ezororo, mazuva ekurwara, nepabhuriki holidheyi kuti uture mafemo.",
       },
       {
         tag: "03",
         title: "Zororo reVabereki",
-        body: "Zororo rematernity, paternity neadoption rinobhadharwa kuti rubatsire mhuri itsva.",
+        body: "Zororo rematernity, paternity neadoption rinobhadharwa kuti ubatsire mhuri itsva.",
       },
       {
         tag: "04",
@@ -1633,7 +1696,7 @@ const sn: typeof en = {
       {
         tag: "05",
         title: "Kudzidziswa neZvinyorwa",
-        body: "HACCP, ISO 22000 nezvimwe zvinyorwa zvehutano hwechikafu zvinobhadharwa, pamwe nekudzidza kuri kuramba.",
+        body: "HACCP, ISO 22000 nezvimwe zvinyorwa zvehutano hwechikafu zvinobhadharwa, pamwe nekudzidza zvinoyenda mberi.",
       },
       {
         tag: "06",
@@ -1652,10 +1715,71 @@ const sn: typeof en = {
       },
       {
         tag: "09",
-        title: "Mari yeTransport",
+        title: "Mari yeKufambisa",
         body: "Rubatsiro rwekufamba kune vashandi veshift nevemuminda.",
       },
     ],
+  },
+  legal: {
+    badge: "Zvemitemo",
+    termsHeadingA: "MITEMO",
+    termsHeadingB: "YEBASA.",
+    termsIntro:
+      "Kana waita odha naRugre Bakery — mushopu, nefoni, kana online — unobvuma mitemo inotevera. Takayiisa pachena uye yakarurama, sechingwa chedu.",
+    termsSections: [
+      {
+        title: "Maodha neKuwana",
+        body: "Zvigadzirwa zvose zvinobikwa pashoma uye zvinosiyana nezuva. Tine kodzero yekuramba kana kudzorera mari yeodha dzatisingakwanisi kuzadzisa.",
+      },
+      {
+        title: "Mitengo",
+        body: "Mitengo inoratidzwa mumari yemuno uye inosanganisira mutero. Tinogona kushandura mitengo nenguva dzegore zvichienderana nemutengo yezvirimwa.",
+      },
+      {
+        title: "Kuendesa neKutora",
+        body: "Nguva dzekuunza chinwa dzinoenderana nemamiriro ekunze, tafireki, nepurani yekubika. Kune odha dzekutora, tinochengeta bhegi rako kwemaawa mana mushure menguva yasarudzwa.",
+      },
+      {
+        title: "Allergens",
+        body: "Kicheni yedu inoshandisa gorosi, rye, mukaka, mazai nenatsi. Kunyangwe tichitevera maitiro akarurama, zvimwe zvinogona kusangana. Tinokumbira utarise ruremekedzo rweallergen papeji rechigadzirwa chimwe nechimwe.",
+      },
+      {
+        title: "Kudzorera Mari",
+        body: "Kana chinhu chawagamuchira chisisina kunhuta kana chisina kufanana neodha yako, tsuma meseji mukati memaawa makumi maviri nemana tinogadzirisa — chinhu chitsva, store credit, kana kudzorera mari. Sarudzo ndeyako.",
+      },
+      {
+        title: "Mutoro wedu pamutemo",
+        body: "Mutoro wedu pamutemo wakakomberedzwa pakukosha kweodha yakaitwa. Hapana mumitemo iyi mukudzora kodzero dzauyinazo pasi pemutemo wevatengi.",
+      },
+    ] as LegalSection[],
+    privacyHeadingA: "KODZERO",
+    privacyHeadingB: "YAKO PANO.",
+    privacyIntro:
+      "PaRugre Bakery, tinotenda kuti ruvimbo ndiro chikafu chikuru. Iyi porisi inotsanangura ruzivo rwatinounganidza kana uchishanyira zvitoro zvedu, kuita odha online, kana kunyoresa newsletter — uye machengetedzero arwo.",
+    privacySections: [
+      {
+        title: "Zvatinounganidza",
+        body: "Kana waita odha kana akaunti, tinounganidza zita rako, nzira dzekutaurirana, kero yekuendesa, nenhoroondo yemaodha ako. Padrive-thru nemushopu hatikuteveri pachako.",
+      },
+      {
+        title: "Zvatinoishandisa",
+        body: "Kubika nekuendesa odha yako, kutumira kusimbisa kweodha, kupindura mibvunzo, uye — kana wabvuma chete — kutumira nhau dzenguva nezuva nezvekubikwa kwenguva.",
+      },
+      {
+        title: "Zvatisingaite",
+        body: "Hatitengesi ruzivo rwako. Hatirugovani nevashambadzi. Hatichengeti manhamba ekadhi rekubhadhara pama server edu — kubhadhara kunoitwa nemaprosesa vanovimbika.",
+      },
+      {
+        title: "Kodzero dzako",
+        body: "Unogona kukumbira kopi yeruzivo rwako, kutikumbira tirugadzirise, kana kudzima akaunti yako nguva ipi zvayo nekutinyorera",
+        email: "hello@rugre.bakery",
+      },
+      {
+        title: "Cookies",
+        body: "Tinoshandisa cookies dzinodiwa chete kuti site ishande, pamwe ne analytics kuti tizive chingwa chaunoda.",
+      },
+    ] as LegalSection[],
+    lastUpdated: "Yakagadziridzwa: {x}",
   },
 };
 

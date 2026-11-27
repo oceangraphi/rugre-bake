@@ -97,8 +97,8 @@ export const PRODUCTS: Product[] = [
   {
     id: "garden-salads",
     name: "Garden Salads",
-    price: "From $10",
-    priceValue: 10.0,
+    price: "From $5",
+    priceValue: 5.0,
     icon: Salad,
     blurb:
       "Seasonal greens with house dressings — peri-peri honey, lemon-tahini, roasted peanut cream.",
