@@ -2,7 +2,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { UserRound } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { useAuth } from "@/lib/auth";
-import { LanguageSwitch, useLanguage } from "@/lib/language";
+import { useLanguage } from "@/lib/language";
 import { translations } from "@/lib/translations";
 
 export function SiteHeader() {
@@ -66,7 +66,6 @@ export function SiteHeader() {
           >
             {copy.header.orderOnline}
           </Link>
-          <LanguageSwitch />
         </div>
       </div>
     </header>
