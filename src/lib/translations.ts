@@ -534,7 +534,15 @@ const en = {
     phone: "Phone",
     prefLocation: "Preferred Location",
     selectLocation: "Select a location…",
-    locations: ["Torwa Rd", "Mandara Park", "Kwashava", "Karoi Gardens", "Kadoma Inn", "Kariba"],
+    locations: [
+      "Torwa Rd",
+      "Mandara Park",
+      "Kwashava",
+      "Karoi Gardens",
+      "Kadoma Inn",
+      "Kariba",
+      "Kagubi Golf Estate",
+    ],
     role: "Role",
     selectRole: "Select a role…",
     cvLabel: "CV / Resume (PDF, DOC, DOCX)",
@@ -921,7 +929,7 @@ const sn: typeof en = {
     heroB: "CHAKABIKWA",
     heroC: "padombo.",
     heroBody:
-      "Kunhuhwirira kwehupfu negizimu richimuka mambakwedza. Tinoremekedza nzira dzekare — gorosi re-organic, kuvimbiswa kwepasichigare, maoveni emoto wehuni — kuti tibike chingwa chinopa hutano muviri nenharaunda.",
+      "Kunhuhwirira kwehupfu nekusumuka kwe yeast zuva richibuda mambakwedza. Tinoremekedza nzira dzakare — gorosi re-organic, kuvimbiswa kwepasichigare, maoveni emoto wehuni — kuti tibike chingwa chinopa hutano muviri nenharaunda.",
     viewBake: "Ona Zvakabikwa Nhasi",
     findCounter: "Tsvaga Kaunta",
     marquee: [
@@ -941,7 +949,7 @@ const sn: typeof en = {
     servHeadingB: "DZEKUCHIWANA",
     servHeadingC: "chichiri kupisa.",
     servBody:
-      "Tinosvikira kwese kauri. Odha nefoni, pfuura nedrive-thru, kana muka uwanikidze bhegi pagonhi.",
+      "Tinosvikira kwese kwauri. Odha nefoni, pfuura nedrive-thru, kana muka uwanikidze bhegi pagonhi.",
     services: [
       {
         tag: "01 / Odha Usati",
@@ -1003,11 +1011,11 @@ const sn: typeof en = {
   products: {
     "organic-farm-bread": {
       name: "Chingwa Che-Organic",
-      blurb: "Zvinganga zvekare, kuvimbiswa kwemaawa 36, goko guru.",
+      blurb: "Gorosi repasichigare, kuyibviswa kwemaawa 36, chingwa chakazara.",
     },
     "morning-pastries": {
       name: "Zvekudya zveMangwanani",
-      blurb: "Batareya dzakarerwa, michero yenguva, zvakapetwa nemaoko nenguva dza 4am.",
+      blurb: "Cultured Bhata, nemichero yakasiyana, zvinogadzirwa nguva dza 4am.",
     },
     "organic-milk": {
       name: "Mukaka We-Organic",
@@ -1024,7 +1032,8 @@ const sn: typeof en = {
     },
     "fresh-pressed-juice": {
       name: "Mutobvu Mutsva",
-      blurb: "Tangawizi, turmeric, citrus nemapuro emunda wemuno akamanikidzwa kutonhorera.",
+      blurb:
+        "Ginger yakaotwa cold-pressed, turmeric, citrus nemaepuro emunda wedu akarwimwa zvakanaka.",
     },
     "teas-coffees": {
       name: "Tii neKofi",
@@ -1044,13 +1053,12 @@ const sn: typeof en = {
       blurb: "Mazai ehuku dzinofudza pachena, anounganidzwa nemaoko mangwanani oga oga.",
     },
     "duck-eggs": {
-      name: "Mazai eDhada",
-      blurb:
-        "Mazai edhada ane mazai ane yero yakabudikira, kubva kumapurazi emvura. Sarudzo yevabiki.",
+      name: "Mazai eDhadha",
+      blurb: "Mazai edhadha, mazai ane hutano, anobva kumapurazi anehutano. Sarudzo yevabiki.",
     },
     "soup-of-the-day": {
-      name: "Supu yeZuva",
-      blurb: "Muto wekupikiswa zvishoma wechirimo — unopiwa unodziya nechingwa.",
+      name: "Supu yaNhasi",
+      blurb: "Supu inobikwa zvakanaka ichisvika — unopiwa inodziya nechingwa chaunoda.",
     },
     amasi: {
       name: "Amasi (Mukaka Wakora)",
@@ -1062,17 +1070,17 @@ const sn: typeof en = {
     },
     "sugar-free-granola": {
       name: "Granola Isina Shuga",
-      blurb: "Oat, natsi nembeu dzakabikwa zvishoma kusvika zvadava. Hapana shuga yakawedzerwa.",
+      blurb: "Oat, ma natsi nembeu dzakabikwa zvishoma. Hapana shuga yakawedzerwa.",
     },
     "harvest-small": {
       name: "Koho Diki",
       blurb:
-        "Kuravira purazi. Tii dzepamusoro, mabhisikiti e-organic, machokoleti e-organic, hupfu hwe-organic, mafuta eolivhu nehuchi hweruva remusango.",
+        "Kuravira purazi. Tii dzakasarudzwa, mabhisikiti e-organic, machokoleti emichero, hupfu hwe-organic, mafuta eolivhu nehuchi hweruva remusango.",
     },
     "harvest-medium": {
       name: "Koho Yepakati",
       blurb:
-        "Koho Diki + masosi epamusoro e papurazi, waini 1 ye-organic, natsi dzakasanganiswa, crisps dzemhunga nemapfunde.",
+        "Koho Diki + masosi e papurazi, waini imwechete ye-organic, ma natsi akasanganiswa, machipisi ane flavor yemhunga nemapfunde.",
     },
     "harvest-large": {
       name: "Koho Huru",
@@ -1187,7 +1195,7 @@ const sn: typeof en = {
     clearBasket: "Bvisa Zvese",
     addMore: "+ Wedzera Zvimwe",
     checkoutLabel: "Chikamu (02) — Kubhadhara",
-    checkoutHeading: "BHADHARA & TORE.",
+    checkoutHeading: "BHADHARA & UTORE.",
     subtotal: "Zvose Zvakatungamirira",
     deliveryLabel: "Kuendesa / Kutora",
     total: "Zvose",
@@ -1415,7 +1423,15 @@ const sn: typeof en = {
     phone: "Nhare",
     prefLocation: "Nzvimbo Yaunoda",
     selectLocation: "Sarudza nzvimbo…",
-    locations: ["Torwa Rd", "Mandara Park", "Kwashava", "Karoi Gardens", "Kadoma Inn", "Kariba"],
+    locations: [
+      "Torwa Rd",
+      "Mandara Park",
+      "Kwashava",
+      "Karoi Gardens",
+      "Kadoma Inn",
+      "Kariba",
+      "Kagubi Golf Estate",
+    ],
     role: "Basa",
     selectRole: "Sarudza basa…",
     cvLabel: "CV / Resume (PDF, DOC, DOCX)",
@@ -1450,7 +1466,7 @@ const sn: typeof en = {
             skills: ["Kutarisa zvishoma", "Ruzivo rweHACCP", "Maitiro ekuongorora chikafu"],
           },
           {
-            title: "Manaja weDziviriro yeChikafu neMitemo",
+            title: "Maneja weDziviriro yeChikafu neMitemo",
             summary: "Anotungamira masisitimu ehutano hwechikafu nekutevera mitemo mukambani yose.",
             responsibilities: [
               "Kuisa mitemo yehutano hwechikafu",
@@ -1499,7 +1515,7 @@ const sn: typeof en = {
         group: "Injiniya neFleet",
         items: [
           {
-            title: "Manaja weInjiniya — Fleet yeMagetsi",
+            title: "Maneja weInjiniyaringi — Fleet yeMagetsi",
             summary:
               "Anotungamira fleet yedu yemotokari dzemagetsi nepuratifomu inotarisa kushanda kwadzo, range neuptime.",
             responsibilities: [
