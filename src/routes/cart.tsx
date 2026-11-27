@@ -10,6 +10,10 @@ import { MIN_ORDER_TOTAL } from "@/lib/products";
 import { formatCardNumber, formatExpiry, luhnOk, expiryOk, cvcOk, cardBrand } from "@/lib/card";
 import { ApplePayIcon, GooglePayIcon } from "@/components/PaymentIcons";
 import { FarmCaptcha } from "@/components/FarmCaptcha";
+import { useLanguage } from "@/lib/language";
+import { translations, productName } from "@/lib/translations";
+
+const COLLECTION_POINTS = ["Torwa Road", "Mandara Park", "Kwashava", "Home Delivery"];
 
 export const Route = createFileRoute("/cart")({
   head: () => ({
@@ -28,6 +32,8 @@ function formatPrice(value: number) {
 function CartPage() {
   const { items, count, subtotal, setQty, remove, clear } = useCart();
   const { account, addOrder, updateProfile, saveCard } = useAuth();
+  const { language } = useLanguage();
+  const copy = translations[language].cart;
   const [placed, setPlaced] = useState(false);
   const [showCaptcha, setShowCaptcha] = useState(false);
   const pendingOrder = useRef(false);
@@ -96,7 +102,7 @@ function CartPage() {
       });
       if (!res.ok) {
         const body = await res.json().catch(() => null);
-        throw new Error(body?.error || "Server error");
+        throw new Error(body?.error || copy.serverError);
       }
       // Record the order + contact details on the browser account, if signed in.
       if (account) {
@@ -133,10 +139,10 @@ function CartPage() {
         notes: "",
       });
       setCard({ name: "", number: "", expiry: "", cvc: "" });
-      toast.success("Order placed! We'll confirm by email shortly.");
+      toast.success(copy.orderPlaced);
       setTimeout(() => setShowCaptcha(false), 800);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+      toast.error(err instanceof Error ? err.message : copy.somethingWrong);
       setShowCaptcha(false);
     }
   };
@@ -151,7 +157,7 @@ function CartPage() {
       !savedCardUsable &&
       (!card.name.trim() || !luhnOk(card.number) || !expiryOk(card.expiry) || !cvcOk(card.cvc))
     ) {
-      toast.error("Check the card details — something looks off.");
+      toast.error(copy.cardError);
       return;
     }
     // Show captcha — order will auto-submit when solved
@@ -168,7 +174,7 @@ function CartPage() {
       !form.phone.trim() ||
       !form.collectionTime.trim()
     ) {
-      toast.error("Fill in your details first, then pay with a wallet.");
+      toast.error(copy.walletFillFirst);
       return;
     }
     setWalletSheet(method);
@@ -190,22 +196,19 @@ function CartPage() {
         <section className="px-6 py-24 md:py-40">
           <div className="max-w-[1400px] mx-auto text-center">
             <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-6">
-              Order confirmed
+              {copy.placedLabel}
             </p>
             <h1 className="font-display font-black text-5xl md:text-8xl tracking-[-0.05em] leading-[0.85]">
-              YOUR BREAD
+              {copy.placedA}
               <br />
-              <span className="italic font-light">is on the way.</span>
+              <span className="italic font-light">{copy.placedB}</span>
             </h1>
-            <p className="text-sm text-muted-foreground mt-8 max-w-md mx-auto">
-              We've received your order and sent a confirmation to your email. Your bread is on the
-              way.
-            </p>
+            <p className="text-sm text-muted-foreground mt-8 max-w-md mx-auto">{copy.placedBody}</p>
             <Link
               to="/"
               className="inline-flex items-center gap-3 mt-12 bg-foreground text-background px-8 py-4 text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-foreground/85 transition-colors"
             >
-              Back to the counter →
+              {copy.backToCounter}
             </Link>
           </div>
         </section>
@@ -222,12 +225,12 @@ function CartPage() {
       <section className="px-6 pt-16 pb-12 md:pt-24 md:pb-16 border-b border-border">
         <div className="max-w-[1400px] mx-auto">
           <span className="inline-block font-mono text-[10px] uppercase tracking-[0.25em] border border-foreground/20 px-3 py-1.5 mb-8">
-            Cart · {count} item{count === 1 ? "" : "s"}
+            {copy.badge.replace("{n}", String(count)).replace("{s}", count === 1 ? "" : "s")}
           </span>
           <h1 className="font-display font-black text-[3.5rem] sm:text-[5rem] md:text-[7rem] leading-[0.82] tracking-[-0.06em]">
-            YOUR
+            {copy.headingA}
             <br />
-            BASKET.
+            {copy.headingB}
           </h1>
         </div>
       </section>
@@ -235,15 +238,13 @@ function CartPage() {
       {items.length === 0 ? (
         <section className="px-6 py-24 md:py-32">
           <div className="max-w-[1400px] mx-auto text-center">
-            <p className="font-display font-bold text-3xl mb-4">Your basket is empty.</p>
-            <p className="text-sm text-muted-foreground mb-10 max-w-sm mx-auto">
-              Head to the counter and add some freshly baked goods.
-            </p>
+            <p className="font-display font-bold text-3xl mb-4">{copy.empty}</p>
+            <p className="text-sm text-muted-foreground mb-10 max-w-sm mx-auto">{copy.emptyBody}</p>
             <Link
               to="/#products"
               className="inline-flex items-center gap-3 bg-foreground text-background px-8 py-4 text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-foreground/85 transition-colors"
             >
-              View Today's Bake →
+              {copy.viewBake}
             </Link>
           </div>
         </section>
@@ -253,7 +254,7 @@ function CartPage() {
             {/* ITEMS */}
             <div className="lg:col-span-7 space-y-0">
               <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground border-t border-foreground pt-6 mb-8">
-                Section (01) — Items
+                {copy.itemsLabel}
               </p>
 
               {items.map((item) => {
@@ -271,10 +272,10 @@ function CartPage() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <h3 className="font-display font-bold text-xl tracking-tight truncate">
-                        {item.name}
+                        {product ? productName(language, product.id) : item.name}
                       </h3>
                       <p className="font-mono text-xs text-muted-foreground mt-1">
-                        {formatPrice(item.priceValue)} each
+                        {formatPrice(item.priceValue)} {copy.each}
                       </p>
                     </div>
                     <div className="flex items-center gap-2">
@@ -302,7 +303,7 @@ function CartPage() {
                         onClick={() => remove(item.name)}
                         className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground hover:text-foreground transition-colors mt-1"
                       >
-                        Remove
+                        {copy.remove}
                       </button>
                     </div>
                   </div>
@@ -314,13 +315,13 @@ function CartPage() {
                   onClick={clear}
                   className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground hover:text-foreground transition-colors"
                 >
-                  Clear basket
+                  {copy.clearBasket}
                 </button>
                 <Link
                   to="/#products"
                   className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground hover:text-foreground transition-colors"
                 >
-                  + Add more items
+                  {copy.addMore}
                 </Link>
               </div>
             </div>
@@ -330,31 +331,32 @@ function CartPage() {
               <div className="border border-foreground p-8 md:p-10 space-y-8 sticky top-24">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-4">
-                    Section (02) — Checkout
+                    {copy.checkoutLabel}
                   </p>
                   <h2 className="font-display font-black text-3xl tracking-tight">
-                    PAY &amp; COLLECT.
+                    {copy.checkoutHeading}
                   </h2>
                 </div>
 
                 {/* Totals */}
                 <div className="space-y-3 font-mono text-sm">
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Subtotal</span>
+                    <span className="text-muted-foreground">{copy.subtotal}</span>
                     <span>{formatPrice(subtotal)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Delivery / Collection</span>
+                    <span className="text-muted-foreground">{copy.deliveryLabel}</span>
                     <span>{formatPrice(deliveryFee)}</span>
                   </div>
                   <div className="flex justify-between border-t border-foreground pt-3 text-base">
-                    <span className="font-bold">Total</span>
+                    <span className="font-bold">{copy.total}</span>
                     <span className="font-bold">{formatPrice(total)}</span>
                   </div>
                   {belowMin && (
                     <p className="text-[10px] text-muted-foreground">
-                      {formatPrice(MIN_ORDER_TOTAL - subtotal)} away from the{" "}
-                      {formatPrice(MIN_ORDER_TOTAL)} minimum order
+                      {copy.minAway
+                        .replace("{x}", formatPrice(MIN_ORDER_TOTAL - subtotal))
+                        .replace("{y}", formatPrice(MIN_ORDER_TOTAL))}
                     </p>
                   )}
                 </div>
@@ -363,22 +365,20 @@ function CartPage() {
                 {belowMin ? (
                   <div className="space-y-5 border-t border-border pt-6">
                     <p className="text-sm text-muted-foreground">
-                      Minimum order is {formatPrice(MIN_ORDER_TOTAL)} — add{" "}
-                      {formatPrice(MIN_ORDER_TOTAL - subtotal)} more to check out.
+                      {copy.minNote
+                        .replace("{x}", formatPrice(MIN_ORDER_TOTAL))
+                        .replace("{y}", formatPrice(MIN_ORDER_TOTAL - subtotal))}
                     </p>
                     <Link
                       to="/order"
                       className="inline-flex items-center gap-3 bg-foreground text-background px-6 py-3 text-[10px] font-bold uppercase tracking-[0.22em] hover:bg-foreground/85 transition-colors"
                     >
-                      Add more items →
+                      {copy.addMoreItems}
                     </Link>
                   </div>
                 ) : !account ? (
                   <div className="space-y-5 border-t border-border pt-6">
-                    <p className="text-sm text-muted-foreground">
-                      Sign in or create an account to place your order. Quick and free — it saves
-                      your details and order history in this browser.
-                    </p>
+                    <p className="text-sm text-muted-foreground">{copy.signInPrompt}</p>
                     <AuthForm />
                   </div>
                 ) : (
@@ -389,7 +389,7 @@ function CartPage() {
                         htmlFor="name"
                         className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
                       >
-                        Full Name
+                        {copy.fullName}
                       </label>
                       <input
                         id="name"
@@ -405,7 +405,7 @@ function CartPage() {
                         htmlFor="email"
                         className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
                       >
-                        Email
+                        {copy.email}
                       </label>
                       <input
                         id="email"
@@ -421,7 +421,7 @@ function CartPage() {
                         htmlFor="phone"
                         className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
                       >
-                        Phone
+                        {copy.phone}
                       </label>
                       <input
                         id="phone"
@@ -437,7 +437,7 @@ function CartPage() {
                         htmlFor="collection"
                         className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
                       >
-                        Collection Point
+                        {copy.collection}
                       </label>
                       <select
                         id="collection"
@@ -445,10 +445,11 @@ function CartPage() {
                         onChange={(e) => setForm({ ...form, collection: e.target.value })}
                         className="w-full bg-transparent border-b border-foreground py-3 text-base focus:outline-none focus:border-b-2"
                       >
-                        <option>Torwa Road</option>
-                        <option>Mandara Park</option>
-                        <option>Kwashava</option>
-                        <option>Home Delivery</option>
+                        {COLLECTION_POINTS.map((p, i) => (
+                          <option key={p} value={p}>
+                            {copy.collectionOptions[i] ?? p}
+                          </option>
+                        ))}
                       </select>
                     </div>
                     <div>
@@ -456,7 +457,7 @@ function CartPage() {
                         htmlFor="collectionTime"
                         className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
                       >
-                        Collection Time
+                        {copy.collectionTime}
                       </label>
                       <input
                         id="collectionTime"
@@ -472,7 +473,7 @@ function CartPage() {
                         htmlFor="notes"
                         className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
                       >
-                        Notes (optional)
+                        {copy.notes}
                       </label>
                       <textarea
                         id="notes"
@@ -487,10 +488,10 @@ function CartPage() {
                     <div className="border-t border-border pt-6 space-y-5">
                       <div className="flex justify-between items-center">
                         <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
-                          Payment
+                          {copy.payment}
                         </p>
                         <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
-                          Dev mode — nothing is charged
+                          {copy.devCharge}
                         </p>
                       </div>
 
@@ -501,7 +502,7 @@ function CartPage() {
                           className="flex items-center justify-center gap-2 bg-foreground text-background px-4 py-4 text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-foreground/85 transition-colors"
                         >
                           <ApplePayIcon className="w-8 h-5" />
-                          Pay
+                          {copy.walletPay}
                         </button>
                         <button
                           type="button"
@@ -509,13 +510,13 @@ function CartPage() {
                           className="flex items-center justify-center gap-2 bg-foreground text-background px-4 py-4 text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-foreground/85 transition-colors"
                         >
                           <GooglePayIcon className="w-8 h-5" />
-                          Pay
+                          {copy.walletPay}
                         </button>
                       </div>
 
                       <div className="flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.22em] text-muted-foreground">
                         <span className="flex-1 border-t border-border" />
-                        or pay with card
+                        {copy.orCard}
                         <span className="flex-1 border-t border-border" />
                       </div>
 
@@ -532,7 +533,7 @@ function CartPage() {
                             onClick={() => setUseSavedCard(false)}
                             className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground hover:text-foreground transition-colors"
                           >
-                            Use a different card
+                            {copy.differentCard}
                           </button>
                         </div>
                       ) : (
@@ -543,7 +544,9 @@ function CartPage() {
                               onClick={() => setUseSavedCard(true)}
                               className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground hover:text-foreground transition-colors"
                             >
-                              Use saved card · {account.card.brand} ···· {account.card.last4}
+                              {copy.useSavedCard
+                                .replace("{b}", account.card.brand)
+                                .replace("{l}", account.card.last4)}
                             </button>
                           )}
                           <div>
@@ -551,7 +554,7 @@ function CartPage() {
                               htmlFor="cardName"
                               className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
                             >
-                              Name on Card
+                              {copy.nameOnCard}
                             </label>
                             <input
                               id="cardName"
@@ -568,7 +571,7 @@ function CartPage() {
                               htmlFor="cardNumber"
                               className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
                             >
-                              Card Number
+                              {copy.cardNumber}
                             </label>
                             <input
                               id="cardNumber"
@@ -590,7 +593,7 @@ function CartPage() {
                                 htmlFor="cardExpiry"
                                 className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
                               >
-                                Expiry
+                                {copy.expiry}
                               </label>
                               <input
                                 id="cardExpiry"
@@ -611,7 +614,7 @@ function CartPage() {
                                 htmlFor="cardCvc"
                                 className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground block mb-2"
                               >
-                                CVC
+                                {copy.cvc}
                               </label>
                               <input
                                 id="cardCvc"
@@ -640,11 +643,11 @@ function CartPage() {
                       disabled={showCaptcha}
                       className="w-full bg-foreground text-background px-6 py-4 text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-foreground/85 transition-colors disabled:opacity-50"
                     >
-                      Place Order · {formatPrice(total)}
+                      {copy.placeOrder.replace("{t}", formatPrice(total))}
                     </button>
                     <div className="flex items-center justify-center gap-2">
                       <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                        Order confirmation sent by email.
+                        {copy.emailNote}
                       </p>
                       <ApplePayIcon className="w-5 h-5 text-foreground" />
                       <GooglePayIcon className="w-5 h-5 text-foreground" />
@@ -672,12 +675,14 @@ function CartPage() {
               )}
             </div>
             <div className="flex justify-between font-mono text-sm border-t border-border pt-4">
-              <span className="text-muted-foreground uppercase tracking-wider">Total</span>
+              <span className="text-muted-foreground uppercase tracking-wider">{copy.total}</span>
               <span>{formatPrice(total)}</span>
             </div>
             <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
-              Simulated {walletSheet === "applePay" ? "Apple Pay" : "Google Pay"} — no card is
-              charged.
+              {copy.simulated.replace(
+                "{w}",
+                walletSheet === "applePay" ? "Apple Pay" : "Google Pay",
+              )}
             </p>
             <button
               type="button"
@@ -685,14 +690,14 @@ function CartPage() {
               disabled={walletProcessing}
               className="w-full bg-foreground text-background px-6 py-4 text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-foreground/85 transition-colors disabled:opacity-50"
             >
-              {walletProcessing ? "Processing…" : `Pay ${formatPrice(total)}`}
+              {walletProcessing ? copy.processing : `${copy.walletPay} ${formatPrice(total)}`}
             </button>
             <button
               type="button"
               onClick={() => setWalletSheet(null)}
               className="w-full font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground hover:text-foreground transition-colors"
             >
-              Cancel
+              {copy.cancel}
             </button>
           </div>
         </div>

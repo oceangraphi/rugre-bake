@@ -15,7 +15,7 @@ Dev server: `bun run dev`.
 
 ## Conventions
 
-- **English only** — no i18n layer; strings are inline (unlike savesolo).
+- **i18n — Shona-only deploy**: every UI string needs both `en` and `sn` (Shona) in `src/lib/translations.ts` — `const sn: typeof en` enforces key parity at compile time. `useLanguage()` lives in `src/lib/language.tsx`; the provider is pinned to `sn` (en dict is kept for reference/fallback). `LanguageSwitch` exists but is NOT rendered — restore it in `SiteHeader` + the stored-language read in `LanguageProvider` to re-enable English. Product names/blurbs localize via `productName()`/`productBlurb()`/`productNameFromName()` with English fallback from the product record. privacy/terms are intentionally English-only for now. Careers role titles use the English string as the stable form value — `translations.en.careers` is the source of truth for submitted values, localized titles render by index.
 - **Products**: `src/lib/products.ts` — keyed by `id` (slug) and `name`; `pairs` field drives "Goes well with" on `/bake/:productId` pages. `pairsFor()` exists for future cart recommendations.
 - **Icons only** for products (Lucide) — no product photos.
 - **Cart**: `src/lib/cart.tsx`, localStorage `rugre-cart`, items keyed by product `name`. Minimum order `MIN_ORDER_TOTAL` ($20, all orders) in `src/lib/products.ts` — checkout gated on it before auth.

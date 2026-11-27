@@ -3,6 +3,8 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ContactSection } from "@/components/ContactSection";
 import { PRODUCTS } from "@/lib/products";
+import { useLanguage } from "@/lib/language";
+import { translations, productName, productBlurb } from "@/lib/translations";
 import heroLoaf from "@/assets/hero-loaf.jpg";
 
 export const Route = createFileRoute("/")({
@@ -26,58 +28,10 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const SERVICES: Array<{ tag: string; title: string; body: string }> = [
-  {
-    tag: "01 / Order Ahead",
-    title: "Online Ordering",
-    body: "Reserve our special batch loaves up to 48 hours in advance. Real-time stock updates from the oven.",
-  },
-  {
-    tag: "02 / At Your Door",
-    title: "Home Delivery",
-    body: "Sourdough and fresh milk delivered before sunrise. Currently serving the metro area, six days a week.",
-  },
-  {
-    tag: "03 / Click & Collect",
-    title: "Drive-Thru Lane",
-    body: "Pull in, pick up. Your warm bag is ready in the dedicated lane — no leaving the car required.",
-  },
-];
-
-const LOCATIONS: Array<{ name: string; address: string; hours: string }> = [
-  {
-    name: "The Main Oven — Flagship",
-    address: "Torwa Road",
-    hours: "Mon–Sun · 06:00 – 19:00",
-  },
-  {
-    name: "North Workshop",
-    address: "Mandara Park",
-    hours: "Mon–Fri · 07:00 – 17:00",
-  },
-  {
-    name: "Westside Counter",
-    address: "Kwashava",
-    hours: "Tue–Sun · 07:30 – 16:00",
-  },
-];
-
-const TESTIMONIALS: Array<{ q: string; who: string }> = [
-  {
-    q: "The crust on the country loaf is something I'd walk across the city for. You can taste the time.",
-    who: "Léa M., regular since 2019",
-  },
-  {
-    q: "We do the school run via the drive-thru every Friday. The kids ask for the almond croissants by name.",
-    who: "The Montana family",
-  },
-  {
-    q: "Their raw milk and morning sourdough have replaced three trips to three different shops.",
-    who: "Daniel R., neighbor",
-  },
-];
-
 function Index() {
+  const { language } = useLanguage();
+  const copy = translations[language].home;
+
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-foreground selection:text-background">
       <SiteHeader />
@@ -87,33 +41,29 @@ function Index() {
         <div className="max-w-[1400px] mx-auto grid lg:grid-cols-12 gap-12 items-end">
           <div className="lg:col-span-7 space-y-10 animate-fade-up">
             <span className="inline-block font-mono text-[10px] uppercase tracking-[0.25em] border border-foreground/20 px-3 py-1.5">
-              Est. 2014 · Certified Organic
+              {copy.badge}
             </span>
             <h1 className="font-display font-black text-[3.5rem] sm:text-[5rem] md:text-[7rem] lg:text-[9rem] leading-[0.82] tracking-[-0.06em]">
-              SLOW
+              {copy.heroA}
               <br />
-              FERMENTED.
+              {copy.heroB}
               <br />
-              <span className="italic font-light">stone&nbsp;baked.</span>
+              <span className="italic font-light">{copy.heroC}</span>
             </h1>
-            <p className="max-w-[52ch] text-lg text-muted-foreground">
-              The scent of flour dust and rising yeast at dawn. We honor the old ways — heritage
-              grains, natural ferments, wood-stoked ovens — for bread that nourishes the body and
-              the neighborhood.
-            </p>
+            <p className="max-w-[52ch] text-lg text-muted-foreground">{copy.heroBody}</p>
             <div className="flex flex-wrap gap-3" id="order">
               <a
                 href="#products"
                 className="group inline-flex items-center gap-3 bg-foreground text-background px-7 py-4 text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-foreground/85 transition-colors"
               >
-                View Today's Bake
+                {copy.viewBake}
                 <span className="group-hover:translate-x-1 transition-transform">→</span>
               </a>
               <a
                 href="#locations"
                 className="inline-flex items-center gap-3 border border-foreground px-7 py-4 text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-foreground hover:text-background transition-colors"
               >
-                Find a Counter
+                {copy.findCounter}
               </a>
             </div>
           </div>
@@ -140,15 +90,12 @@ function Index() {
       {/* MARQUEE STRIP */}
       <section className="border-b border-border py-6 overflow-hidden">
         <div className="max-w-[1400px] mx-auto px-6 flex flex-wrap gap-x-12 gap-y-2 justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-          <span>Organic Flour</span>
-          <span>·</span>
-          <span>Wood-Fired Oven</span>
-          <span>·</span>
-          <span>Local Dairy</span>
-          <span>·</span>
-          <span>Zero Additives</span>
-          <span>·</span>
-          <span>Baked Daily 4am</span>
+          {copy.marquee.map((m, i) => (
+            <span key={m}>
+              {i > 0 && "· "}
+              {m}
+            </span>
+          ))}
         </div>
       </section>
 
@@ -158,15 +105,13 @@ function Index() {
           <div className="flex flex-col md:flex-row justify-between md:items-end gap-6 mb-16 md:mb-24">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-4">
-                Section (01) — Provisions
+                {copy.prodLabel}
               </p>
               <h2 className="font-display font-black text-5xl md:text-7xl tracking-[-0.05em] leading-[0.9] max-w-3xl">
-                THE COUNTER, BAKED THIS MORNING.
+                {copy.prodHeading}
               </h2>
             </div>
-            <p className="max-w-sm text-sm text-muted-foreground">
-              Six staples, made from scratch, every single day. Sourced from farms we know by name.
-            </p>
+            <p className="max-w-sm text-sm text-muted-foreground">{copy.prodBody}</p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
@@ -188,16 +133,18 @@ function Index() {
                       />
                     </div>
                     <div className="flex items-baseline justify-between gap-4 mb-2">
-                      <h3 className="font-display font-bold text-2xl tracking-tight">{p.name}</h3>
+                      <h3 className="font-display font-bold text-2xl tracking-tight">
+                        {productName(language, p.id)}
+                      </h3>
                       <span className="font-mono text-xs text-muted-foreground whitespace-nowrap">
                         {p.price}
                       </span>
                     </div>
                     <p className="text-sm text-muted-foreground leading-relaxed max-w-[40ch]">
-                      {p.blurb}
+                      {productBlurb(language, p.id)}
                     </p>
                     <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground mt-3">
-                      Item · 0{i + 1}
+                      {copy.item} · {String(i + 1).padStart(2, "0")}
                     </p>
                   </Link>
                 </article>
@@ -213,24 +160,21 @@ function Index() {
           <div className="grid md:grid-cols-12 gap-12 mb-20">
             <div className="md:col-span-7">
               <p className="font-mono text-[10px] uppercase tracking-[0.25em] opacity-60 mb-4">
-                Section (02) — Services
+                {copy.servLabel}
               </p>
               <h2 className="font-display font-black text-5xl md:text-8xl tracking-[-0.05em] leading-[0.85]">
-                THREE WAYS
+                {copy.servHeadingA}
                 <br />
-                TO GET IT
+                {copy.servHeadingB}
                 <br />
-                <span className="italic font-light">while it's warm.</span>
+                <span className="italic font-light">{copy.servHeadingC}</span>
               </h2>
             </div>
-            <p className="md:col-span-5 md:pt-8 text-base opacity-70 max-w-md">
-              Built around how you actually live. Order from your phone, swing by the drive-thru, or
-              wake up to a paper bag at your door.
-            </p>
+            <p className="md:col-span-5 md:pt-8 text-base opacity-70 max-w-md">{copy.servBody}</p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-px bg-background/10">
-            {SERVICES.map((s) => (
+            {copy.services.map((s) => (
               <div
                 key={s.title}
                 className="bg-foreground p-8 md:p-10 space-y-6 min-h-[280px] flex flex-col"
@@ -252,10 +196,10 @@ function Index() {
       <section className="px-6 py-24 md:py-32 border-b border-border">
         <div className="max-w-[1400px] mx-auto">
           <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-12">
-            Section (03) — Said by the neighborhood
+            {copy.saidLabel}
           </p>
           <div className="grid md:grid-cols-3 gap-12">
-            {TESTIMONIALS.map((t) => (
+            {copy.testimonials.map((t) => (
               <figure key={t.who} className="border-t border-foreground pt-6">
                 <blockquote className="font-display font-bold text-2xl tracking-tight leading-snug">
                   &ldquo;{t.q}&rdquo;
@@ -274,18 +218,18 @@ function Index() {
         <div className="max-w-[1400px] mx-auto">
           <div className="mb-16">
             <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-4">
-              Section (04) — Locations
+              {copy.locLabel}
             </p>
             <h2 className="font-display font-black text-5xl md:text-7xl tracking-[-0.05em] leading-[0.9]">
-              OUR OVENS
+              {copy.locHeadingA}
               <br />
-              AROUND TOWN.
+              {copy.locHeadingB}
             </h2>
           </div>
 
           <div className="grid lg:grid-cols-12 gap-12">
             <div className="lg:col-span-5 space-y-2">
-              {LOCATIONS.map((loc, i) => (
+              {copy.locations.map((loc, i) => (
                 <div key={loc.name} className="border-t border-foreground py-6 group">
                   <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-3">
                     0{i + 1}
@@ -300,9 +244,7 @@ function Index() {
                 </div>
               ))}
               <div className="border-t border-foreground pt-6">
-                <p className="text-xs text-muted-foreground">
-                  More counters opening soon. Featured locations are editable from the map config.
-                </p>
+                <p className="text-xs text-muted-foreground">{copy.locNote}</p>
               </div>
             </div>
 
@@ -324,15 +266,15 @@ function Index() {
       <section className="px-6 py-24 md:py-40 border-b border-border">
         <div className="max-w-[1400px] mx-auto text-center">
           <h2 className="font-display font-black text-6xl md:text-[10rem] tracking-[-0.06em] leading-[0.85]">
-            BREAD,
+            {copy.ctaA}
             <br />
-            <span className="italic font-light">on your terms.</span>
+            <span className="italic font-light">{copy.ctaB}</span>
           </h2>
           <a
             href="#order"
             className="inline-flex items-center gap-3 mt-12 bg-foreground text-background px-10 py-5 text-[11px] font-bold uppercase tracking-[0.25em] hover:bg-foreground/85 transition-colors"
           >
-            Start Your Order →
+            {copy.ctaBtn}
           </a>
         </div>
       </section>

@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { useAuth } from "@/lib/auth";
+import { useLanguage } from "@/lib/language";
+import { translations } from "@/lib/translations";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -13,6 +15,8 @@ export const authLabelClass =
 // accounts live in this browser's localStorage.
 export function AuthForm() {
   const { signIn, signUp } = useAuth();
+  const { language } = useLanguage();
+  const copy = translations[language].auth;
   const [mode, setMode] = useState<"signIn" | "signUp">("signIn");
   const [form, setForm] = useState({ name: "", email: "", password: "", confirm: "" });
   const [error, setError] = useState("");
@@ -22,31 +26,31 @@ export function AuthForm() {
     setError("");
     const email = form.email.trim();
     if (!EMAIL_RE.test(email) || form.password.length < 8) {
-      setError("Enter a valid email and a password of 8+ characters.");
+      setError(copy.invalidCreds);
       return;
     }
     if (mode === "signUp") {
       if (form.password !== form.confirm) {
-        setError("Passwords don't match.");
+        setError(copy.noMatch);
         return;
       }
       const res = await signUp(form.name.trim() || email.split("@")[0], email, form.password);
       if (res === "exists") {
-        setError("An account with this email already exists.");
+        setError(copy.emailTaken);
         return;
       }
-      toast.success("Account created. Welcome!");
+      toast.success(copy.created);
     } else {
       const res = await signIn(email, form.password);
       if (res === "notFound") {
-        setError("No account found for this email.");
+        setError(copy.noAccount);
         return;
       }
       if (res === "wrongPassword") {
-        setError("Wrong password.");
+        setError(copy.wrongPassword);
         return;
       }
-      toast.success("Welcome back!");
+      toast.success(copy.welcomeBack);
     }
     setForm({ name: "", email: "", password: "", confirm: "" });
   };
@@ -57,8 +61,8 @@ export function AuthForm() {
       <div className="flex border-b border-foreground font-mono text-[10px] uppercase tracking-[0.22em]">
         {(
           [
-            { id: "signIn", label: "Sign In" },
-            { id: "signUp", label: "Sign Up" },
+            { id: "signIn", label: copy.signIn },
+            { id: "signUp", label: copy.signUp },
           ] as const
         ).map((m) => (
           <button
@@ -83,7 +87,7 @@ export function AuthForm() {
         {mode === "signUp" && (
           <div>
             <label htmlFor="name" className={authLabelClass}>
-              Full Name
+              {copy.name}
             </label>
             <input
               id="name"
@@ -97,7 +101,7 @@ export function AuthForm() {
         )}
         <div>
           <label htmlFor="email" className={authLabelClass}>
-            Email
+            {copy.email}
           </label>
           <input
             id="email"
@@ -111,7 +115,7 @@ export function AuthForm() {
         </div>
         <div>
           <label htmlFor="password" className={authLabelClass}>
-            Password · 8+ characters
+            {copy.password}
           </label>
           <input
             id="password"
@@ -127,7 +131,7 @@ export function AuthForm() {
         {mode === "signUp" && (
           <div>
             <label htmlFor="confirm" className={authLabelClass}>
-              Confirm Password
+              {copy.confirmPassword}
             </label>
             <input
               id="confirm"
@@ -151,10 +155,10 @@ export function AuthForm() {
           type="submit"
           className="w-full bg-foreground text-background px-6 py-4 text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-foreground/85 transition-colors"
         >
-          {mode === "signUp" ? "Create Account" : "Sign In"}
+          {mode === "signUp" ? copy.createAccount : copy.signIn}
         </button>
         <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-muted-foreground text-center">
-          Dev Mode — accounts live in this browser only.
+          {copy.devNote}
         </p>
       </form>
     </div>

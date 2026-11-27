@@ -6,6 +6,8 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { AuthForm, authInputClass, authLabelClass } from "@/components/AuthForm";
 import { useAuth } from "@/lib/auth";
 import { formatCardNumber, formatExpiry, luhnOk, expiryOk, cardBrand } from "@/lib/card";
+import { useLanguage } from "@/lib/language";
+import { translations, productNameFromName } from "@/lib/translations";
 
 export const Route = createFileRoute("/account")({
   head: () => ({
@@ -29,6 +31,8 @@ function formatPrice(value: number) {
 
 function AccountPage() {
   const { account, signOut, updateProfile, saveCard, removeCard, deleteAccount } = useAuth();
+  const { language } = useLanguage();
+  const copy = translations[language].account;
 
   // signed-in section state — one editable panel at a time
   const [editing, setEditing] = useState<"profile" | "address" | "card" | null>(null);
@@ -39,7 +43,11 @@ function AccountPage() {
   const [confirmingDelete, setConfirmingDelete] = useState(false);
 
   const fmtDate = (d: Date) =>
-    d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+    d.toLocaleDateString(language === "sn" ? "sn-ZW" : "en-GB", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
 
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-foreground selection:text-background">
@@ -49,12 +57,12 @@ function AccountPage() {
       <section className="px-6 pt-16 pb-12 md:pt-24 md:pb-16 border-b border-border">
         <div className="max-w-[1400px] mx-auto">
           <span className="inline-block font-mono text-[10px] uppercase tracking-[0.25em] border border-foreground/20 px-3 py-1.5 mb-8">
-            Account
+            {copy.badge}
           </span>
           <h1 className="font-display font-black text-[3.5rem] sm:text-[5rem] md:text-[7rem] leading-[0.82] tracking-[-0.06em]">
-            YOUR
+            {copy.headingA}
             <br />
-            <span className="italic font-light">counter.</span>
+            <span className="italic font-light">{copy.headingB}</span>
           </h1>
         </div>
       </section>
@@ -66,7 +74,7 @@ function AccountPage() {
               {/* Profile */}
               <div className="border border-foreground p-8 space-y-5">
                 <div className="flex justify-between items-center">
-                  <p className={sectionHeadClass}>Profile</p>
+                  <p className={sectionHeadClass}>{copy.profile}</p>
                   {editing !== "profile" && (
                     <button
                       type="button"
@@ -77,7 +85,7 @@ function AccountPage() {
                       }}
                       className={textBtnClass}
                     >
-                      Edit
+                      {copy.edit}
                     </button>
                   )}
                 </div>
@@ -85,7 +93,7 @@ function AccountPage() {
                   <div className="space-y-4">
                     <div>
                       <label htmlFor="editName" className={labelClass}>
-                        Full Name
+                        {copy.name}
                       </label>
                       <input
                         id="editName"
@@ -97,7 +105,7 @@ function AccountPage() {
                     </div>
                     <div>
                       <label htmlFor="editPhone" className={labelClass}>
-                        Phone
+                        {copy.phone}
                       </label>
                       <input
                         id="editPhone"
@@ -116,18 +124,18 @@ function AccountPage() {
                             phone: editPhone.trim() || undefined,
                           });
                           setEditing(null);
-                          toast.success("Profile saved.");
+                          toast.success(copy.profileSaved);
                         }}
                         className="bg-foreground text-background px-5 py-2 text-[10px] font-bold uppercase tracking-[0.22em] hover:bg-foreground/85 transition-colors"
                       >
-                        Save
+                        {copy.save}
                       </button>
                       <button
                         type="button"
                         onClick={() => setEditing(null)}
                         className={textBtnClass}
                       >
-                        Cancel
+                        {copy.cancel}
                       </button>
                     </div>
                   </div>
@@ -147,7 +155,7 @@ function AccountPage() {
               {/* Address */}
               <div className="border border-foreground p-8 space-y-5">
                 <div className="flex justify-between items-center">
-                  <p className={sectionHeadClass}>Delivery Address</p>
+                  <p className={sectionHeadClass}>{copy.deliveryAddress}</p>
                   {editing !== "address" && (
                     <button
                       type="button"
@@ -157,7 +165,7 @@ function AccountPage() {
                       }}
                       className={textBtnClass}
                     >
-                      Edit
+                      {copy.edit}
                     </button>
                   )}
                 </div>
@@ -165,7 +173,7 @@ function AccountPage() {
                   <div className="space-y-4">
                     <div>
                       <label htmlFor="editAddress" className={labelClass}>
-                        Address
+                        {copy.address}
                       </label>
                       <input
                         id="editAddress"
@@ -178,7 +186,7 @@ function AccountPage() {
                     <div className="grid grid-cols-2 gap-4">
                       <div>
                         <label htmlFor="editCity" className={labelClass}>
-                          City
+                          {copy.city}
                         </label>
                         <input
                           id="editCity"
@@ -190,7 +198,7 @@ function AccountPage() {
                       </div>
                       <div>
                         <label htmlFor="editPostcode" className={labelClass}>
-                          Postcode
+                          {copy.postcode}
                         </label>
                         <input
                           id="editPostcode"
@@ -209,18 +217,18 @@ function AccountPage() {
                         onClick={() => {
                           updateProfile({ address: editAddress });
                           setEditing(null);
-                          toast.success("Address saved.");
+                          toast.success(copy.addressSaved);
                         }}
                         className="bg-foreground text-background px-5 py-2 text-[10px] font-bold uppercase tracking-[0.22em] hover:bg-foreground/85 transition-colors"
                       >
-                        Save
+                        {copy.save}
                       </button>
                       <button
                         type="button"
                         onClick={() => setEditing(null)}
                         className={textBtnClass}
                       >
-                        Cancel
+                        {copy.cancel}
                       </button>
                     </div>
                   </div>
@@ -232,16 +240,14 @@ function AccountPage() {
                     </p>
                   </div>
                 ) : (
-                  <p className="text-sm text-muted-foreground">
-                    No address saved — used for home delivery orders.
-                  </p>
+                  <p className="text-sm text-muted-foreground">{copy.noAddress}</p>
                 )}
               </div>
 
               {/* Card — last4/brand/expiry only, never the full number */}
               <div className="border border-foreground p-8 space-y-5">
                 <div className="flex justify-between items-center">
-                  <p className={sectionHeadClass}>Saved Card</p>
+                  <p className={sectionHeadClass}>{copy.savedCard}</p>
                   {editing !== "card" && (
                     <button
                       type="button"
@@ -251,7 +257,7 @@ function AccountPage() {
                       }}
                       className={textBtnClass}
                     >
-                      {account.card ? "Update card" : "Add card"}
+                      {account.card ? copy.updateCard : copy.addCard}
                     </button>
                   )}
                 </div>
@@ -259,7 +265,7 @@ function AccountPage() {
                   <div className="space-y-4">
                     <div>
                       <label htmlFor="acctCardNumber" className={labelClass}>
-                        Card Number
+                        {copy.cardNumber}
                       </label>
                       <input
                         id="acctCardNumber"
@@ -275,7 +281,7 @@ function AccountPage() {
                     </div>
                     <div>
                       <label htmlFor="acctCardExpiry" className={labelClass}>
-                        Expiry
+                        {copy.expiry}
                       </label>
                       <input
                         id="acctCardExpiry"
@@ -294,7 +300,7 @@ function AccountPage() {
                         type="button"
                         onClick={() => {
                           if (!luhnOk(cardForm.number) || !expiryOk(cardForm.expiry)) {
-                            toast.error("Check the card details — number or expiry looks off.");
+                            toast.error(copy.cardError);
                             return;
                           }
                           saveCard({
@@ -303,18 +309,18 @@ function AccountPage() {
                             expiry: cardForm.expiry,
                           });
                           setEditing(null);
-                          toast.success("Card saved.");
+                          toast.success(copy.cardSaved);
                         }}
                         className="bg-foreground text-background px-5 py-2 text-[10px] font-bold uppercase tracking-[0.22em] hover:bg-foreground/85 transition-colors"
                       >
-                        Save
+                        {copy.save}
                       </button>
                       <button
                         type="button"
                         onClick={() => setEditing(null)}
                         className={textBtnClass}
                       >
-                        Cancel
+                        {copy.cancel}
                       </button>
                     </div>
                   </div>
@@ -323,30 +329,30 @@ function AccountPage() {
                     <p className="font-mono text-sm">
                       {account.card.brand} ···· {account.card.last4}
                       <span className="text-muted-foreground ml-3">
-                        expires {account.card.expiry}
+                        {copy.expires.replace("{x}", account.card.expiry)}
                       </span>
                     </p>
                     <button
                       type="button"
                       onClick={() => {
                         removeCard();
-                        toast.success("Card removed.");
+                        toast.success(copy.cardRemoved);
                       }}
                       className={textBtnClass}
                     >
-                      Remove
+                      {copy.remove}
                     </button>
                   </div>
                 ) : (
-                  <p className="text-sm text-muted-foreground">No card saved.</p>
+                  <p className="text-sm text-muted-foreground">{copy.noCard}</p>
                 )}
               </div>
 
               {/* Orders — production only fetches the last 3 */}
               <div className="border border-foreground p-8 space-y-5">
-                <p className={sectionHeadClass}>Recent Orders</p>
+                <p className={sectionHeadClass}>{copy.recentOrders}</p>
                 {account.orders.length === 0 ? (
-                  <p className="text-sm text-muted-foreground">No orders yet.</p>
+                  <p className="text-sm text-muted-foreground">{copy.noOrders}</p>
                 ) : (
                   <ul className="divide-y divide-border">
                     {account.orders.slice(0, 3).map((o) => (
@@ -355,7 +361,12 @@ function AccountPage() {
                           <span>
                             {o.id} · {fmtDate(new Date(o.date))}
                           </span>
-                          <span>{o.items.reduce((s, i) => s + i.qty, 0)} items</span>
+                          <span>
+                            {copy.items.replace(
+                              "{n}",
+                              String(o.items.reduce((s, i) => s + i.qty, 0)),
+                            )}
+                          </span>
                         </div>
                         {(o.collection || o.payment) && (
                           <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-muted-foreground">
@@ -368,7 +379,7 @@ function AccountPage() {
                           {o.items.map((i) => (
                             <li key={`${o.id}-${i.name}`} className="flex justify-between">
                               <span>
-                                {i.name}
+                                {productNameFromName(language, i.name)}
                                 <span className="text-muted-foreground"> × {i.qty}</span>
                               </span>
                               <span>{formatPrice(i.price * i.qty)}</span>
@@ -376,7 +387,7 @@ function AccountPage() {
                           ))}
                         </ul>
                         <div className="flex justify-between text-sm font-semibold">
-                          <span className="uppercase tracking-wider">Total</span>
+                          <span className="uppercase tracking-wider">{copy.total}</span>
                           <span>{formatPrice(o.total)}</span>
                         </div>
                       </li>
@@ -391,34 +402,32 @@ function AccountPage() {
                   type="button"
                   onClick={() => {
                     signOut();
-                    toast.success("Signed out.");
+                    toast.success(copy.signedOut);
                   }}
                   className="w-full border border-foreground px-6 py-3 text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-foreground hover:text-background transition-colors"
                 >
-                  Sign Out
+                  {copy.signOut}
                 </button>
                 {confirmingDelete ? (
                   <div className="space-y-3">
-                    <p className="text-sm text-muted-foreground">
-                      Delete your account and all its data from this browser?
-                    </p>
+                    <p className="text-sm text-muted-foreground">{copy.deleteConfirm}</p>
                     <div className="flex gap-4">
                       <button
                         type="button"
                         onClick={() => {
                           deleteAccount();
-                          toast.success("Account deleted.");
+                          toast.success(copy.accountDeleted);
                         }}
                         className="bg-destructive text-background px-5 py-2 text-[10px] font-bold uppercase tracking-[0.22em] hover:opacity-90 transition-opacity"
                       >
-                        Delete Account
+                        {copy.deleteAccount}
                       </button>
                       <button
                         type="button"
                         onClick={() => setConfirmingDelete(false)}
                         className={textBtnClass}
                       >
-                        Cancel
+                        {copy.cancel}
                       </button>
                     </div>
                   </div>
@@ -428,7 +437,7 @@ function AccountPage() {
                     onClick={() => setConfirmingDelete(true)}
                     className="w-full font-mono text-[10px] uppercase tracking-[0.22em] text-destructive hover:opacity-80 transition-opacity"
                   >
-                    Delete Account
+                    {copy.deleteAccount}
                   </button>
                 )}
               </div>

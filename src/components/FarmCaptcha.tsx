@@ -1,4 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
+import { useLanguage } from "@/lib/language";
+import { translations } from "@/lib/translations";
 import {
   Wheat,
   Croissant,
@@ -102,57 +104,7 @@ const ICON_MAP: Record<string, LucideIcon> = {
   "utensils-crossed": UtensilsCrossed,
 };
 
-// Human-readable names for the prompt text
-const ICON_LABELS: Record<string, string> = {
-  wheat: "wheat",
-  croissant: "croissant",
-  cookie: "cookie",
-  cake: "cake",
-  donut: "donut",
-  "ice-cream": "ice cream",
-  "ice-cream-cone": "ice cream cone",
-  candy: "candy",
-  milk: "milk bottle",
-  "glass-water": "glass of water",
-  "cup-soda": "cup",
-  coffee: "coffee",
-  soup: "soup",
-  sandwich: "sandwich",
-  salad: "salad",
-  egg: "egg",
-  "egg-fried": "fried egg",
-  apple: "apple",
-  banana: "banana",
-  cherry: "cherry",
-  citrus: "citrus",
-  grape: "grape",
-  carrot: "carrot",
-  bean: "bean",
-  droplet: "honey drop",
-  bird: "bird",
-  fish: "fish",
-  "cooking-pot": "cooking pot",
-  drumstick: "drumstick",
-  rabbit: "rabbit",
-  bug: "bug",
-  feather: "feather",
-  turtle: "turtle",
-  snail: "snail",
-  squirrel: "squirrel",
-  sprout: "sprout",
-  leaf: "leaf",
-  "flower-2": "flower",
-  "tree-pine": "pine tree",
-  "tree-deciduous": "tree",
-  trees: "trees",
-  shovel: "shovel",
-  sun: "sun",
-  sunrise: "sunrise",
-  sunset: "sunset",
-  moon: "moon",
-  utensils: "utensils",
-  "utensils-crossed": "crossed utensils",
-};
+// Human-readable names for the prompt text come from translations.captcha.labels.
 
 type ChallengeData = {
   icons: string[];
@@ -171,6 +123,8 @@ type FarmCaptchaProps = {
 };
 
 export function FarmCaptcha({ active, onVerified }: FarmCaptchaProps) {
+  const { language } = useLanguage();
+  const copy = translations[language].captcha;
   const [challenge, setChallenge] = useState<ChallengeData | null>(null);
   const [loading, setLoading] = useState(false);
   const [checking, setChecking] = useState(false);
@@ -188,11 +142,11 @@ export function FarmCaptcha({ active, onVerified }: FarmCaptchaProps) {
       const data = (await res.json()) as ChallengeData;
       setChallenge(data);
     } catch {
-      setError("Could not load captcha. Please refresh the page.");
+      setError(copy.loadError);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [copy]);
 
   // When activated, fade in and load the challenge
   useEffect(() => {
@@ -235,7 +189,7 @@ export function FarmCaptcha({ active, onVerified }: FarmCaptchaProps) {
         throw new Error(data.message ?? "Wrong icon");
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Wrong icon — try again");
+      setError(err instanceof Error ? err.message : copy.wrongIcon);
       await loadCaptcha();
     } finally {
       setChecking(false);
@@ -248,11 +202,11 @@ export function FarmCaptcha({ active, onVerified }: FarmCaptchaProps) {
     <div className="space-y-3 animate-fade-up">
       {passed ? (
         <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
-          Farm check passed — sending…
+          {copy.passed}
         </p>
       ) : loading ? (
         <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
-          Loading farm check…
+          {copy.loading}
         </p>
       ) : error && !challenge ? (
         <div className="space-y-2">
@@ -264,14 +218,16 @@ export function FarmCaptcha({ active, onVerified }: FarmCaptchaProps) {
             onClick={loadCaptcha}
             className="font-mono text-[10px] uppercase tracking-[0.22em] border border-foreground px-3 py-1.5 hover:bg-foreground hover:text-background transition-colors"
           >
-            Retry
+            {copy.retry}
           </button>
         </div>
       ) : challenge ? (
         <>
           <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
-            Farm check — round {challenge.round}/{challenge.total}: click the{" "}
-            {ICON_LABELS[challenge.target] ?? challenge.target}
+            {copy.prompt
+              .replace("{r}", String(challenge.round))
+              .replace("{t}", String(challenge.total))
+              .replace("{x}", copy.labels[challenge.target] ?? challenge.target)}
           </p>
           <div className="grid grid-cols-3 gap-2 max-w-[240px]">
             {challenge.icons.map((icon) => {
@@ -296,7 +252,7 @@ export function FarmCaptcha({ active, onVerified }: FarmCaptchaProps) {
           )}
           {checking && (
             <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
-              Checking…
+              {copy.checking}
             </p>
           )}
         </>

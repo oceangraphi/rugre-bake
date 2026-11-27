@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
+import { LanguageProvider } from "../lib/language";
 import { CartProvider } from "../lib/cart";
 import { AuthProvider } from "../lib/auth";
 
@@ -107,7 +108,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="sn">
       <head>
         <HeadContent />
       </head>
@@ -124,11 +125,13 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <CartProvider>
-        <AuthProvider>
-          <Outlet />
-        </AuthProvider>
-      </CartProvider>
+      <LanguageProvider>
+        <CartProvider>
+          <AuthProvider>
+            <Outlet />
+          </AuthProvider>
+        </CartProvider>
+      </LanguageProvider>
     </QueryClientProvider>
   );
 }

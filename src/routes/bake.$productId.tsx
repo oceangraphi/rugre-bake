@@ -5,6 +5,8 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { useCart } from "@/lib/cart";
 import { PRODUCT_BY_ID, PRODUCT_INDEX, type Product } from "@/lib/products";
+import { useLanguage } from "@/lib/language";
+import { translations, productName, productBlurb } from "@/lib/translations";
 
 export const Route = createFileRoute("/bake/$productId")({
   head: () => ({
@@ -25,16 +27,19 @@ function ProductPage() {
 
 function ProductView({ product }: { product: Product }) {
   const { add } = useCart();
+  const { language } = useLanguage();
+  const copy = translations[language].product;
+  const displayName = productName(language, product.id);
   const index = PRODUCT_INDEX[product.id];
   const Icon = product.icon;
 
   useEffect(() => {
-    document.title = `${product.name} — Rugre Bakery`;
-  }, [product.name]);
+    document.title = `${displayName} — Rugre Bakery`;
+  }, [displayName]);
 
   const onAdd = () => {
     add(product.name);
-    toast.success(`${product.name} added to cart`);
+    toast.success(copy.added.replace("{x}", displayName));
   };
 
   return (
@@ -47,7 +52,7 @@ function ProductView({ product }: { product: Product }) {
             to="/order"
             className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground hover:text-foreground transition-colors"
           >
-            ← Back to the counter
+            {copy.back}
           </Link>
         </div>
       </section>
@@ -62,20 +67,22 @@ function ProductView({ product }: { product: Product }) {
               aria-hidden
             />
             <span className="absolute bottom-4 left-4 font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-              Item · {String(index + 1).padStart(2, "0")}
+              {copy.item} · {String(index + 1).padStart(2, "0")}
             </span>
           </div>
 
           {/* Details */}
           <div className="flex flex-col justify-center max-w-lg">
             <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-4">
-              Today's Bake
+              {copy.todaysBake}
             </p>
             <h1 className="font-display font-black text-5xl md:text-7xl tracking-[-0.05em] leading-[0.9]">
-              {product.name}
+              {displayName}
             </h1>
             <div className="font-mono text-lg mt-6">{product.price}</div>
-            <p className="text-sm text-muted-foreground leading-relaxed mt-6">{product.blurb}</p>
+            <p className="text-sm text-muted-foreground leading-relaxed mt-6">
+              {productBlurb(language, product.id)}
+            </p>
 
             <div className="mt-10 flex gap-3">
               <button
@@ -83,13 +90,13 @@ function ProductView({ product }: { product: Product }) {
                 onClick={onAdd}
                 className="flex-1 bg-foreground text-background px-6 py-4 text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-foreground/85 transition-colors"
               >
-                Add to Basket
+                {copy.addToBasket}
               </button>
               <Link
                 to="/cart"
                 className="border border-foreground px-6 py-4 text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-foreground hover:text-background transition-colors"
               >
-                Cart
+                {copy.cart}
               </Link>
             </div>
           </div>
@@ -101,7 +108,7 @@ function ProductView({ product }: { product: Product }) {
         <section className="px-6 py-16 md:py-24 border-t border-border">
           <div className="max-w-[1400px] mx-auto">
             <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-12">
-              Goes well with
+              {copy.goesWellWith}
             </p>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
               {product.pairs.map((pairId) => {
@@ -123,7 +130,9 @@ function ProductView({ product }: { product: Product }) {
                       />
                     </div>
                     <div className="flex items-baseline justify-between gap-3">
-                      <h3 className="font-display font-bold text-lg tracking-tight">{pair.name}</h3>
+                      <h3 className="font-display font-bold text-lg tracking-tight">
+                        {productName(language, pair.id)}
+                      </h3>
                       <span className="font-mono text-xs text-muted-foreground whitespace-nowrap">
                         {pair.price}
                       </span>
