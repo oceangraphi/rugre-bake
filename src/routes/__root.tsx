@@ -75,17 +75,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Rugre — Organic Bakery. Slow fermented. Stone baked." },
+      {
+        title: "Rugre — Bhekari re-Organic. Kuvimbika kwechingwa chedu chinobikwa padombo.",
+      },
       {
         name: "description",
         content:
-          "Rugre is a neighborhood organic bakery: heritage sourdough, raw dairy, pastries, sandwiches, fresh juices and small-batch coffee. Order online, click & collect, or local delivery.",
+          "Rugre ibhekari renharaunda re-organic: sourdough yehukasha, mukaka mubisi, mapastry, masandwichi, majusi matsva nekofi yemapura maduku. Odha online, click & collect, kana kuendeswa kumba.",
       },
       { name: "author", content: "Rugre Bakery" },
-      { property: "og:title", content: "Rugre — Organic Bakery" },
+      { property: "og:title", content: "Rugre — Bhekari re-Organic" },
       {
         property: "og:description",
-        content: "Slow fermented. Stone baked. Heritage grains from local fields, baked daily.",
+        content:
+          "Kuvimbiswa zvishomo. Chakabikwa padombo. Gorosi repasichigare kubva mumaparzi emuno, chakabikwa zuva nezuva.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

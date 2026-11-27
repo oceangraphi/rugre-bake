@@ -7,15 +7,15 @@ import { translations } from "@/lib/translations";
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
-      { title: "Privacy Policy — Rugre Bakery" },
+      { title: "Mutemo weKuvanzika — Rugre Bakery" },
       {
         name: "description",
-        content: "How Rugre Bakery handles your personal information, orders and communications.",
+        content: "MarRugre Bakery inobata ruzivo rwako pachako, maodha nekutaurirana.",
       },
-      { property: "og:title", content: "Privacy Policy — Rugre Bakery" },
+      { property: "og:title", content: "Mutemo weKuvanzika — Rugre Bakery" },
       {
         property: "og:description",
-        content: "How Rugre Bakery handles your personal information.",
+        content: "MarRugre Bakery inobata ruzivo rwako pachako.",
       },
     ],
   }),

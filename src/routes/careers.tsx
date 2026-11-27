@@ -10,17 +10,17 @@ import { translations } from "@/lib/translations";
 export const Route = createFileRoute("/careers")({
   head: () => ({
     meta: [
-      { title: "Careers — Rugre Bakery | Food Quality & Operations Roles" },
+      { title: "Mabasa — Rugre Bakery | Mabasa eHunhu hweChikafu neKushanda" },
       {
         name: "description",
         content:
-          "Join Rugre Bakery. Open roles in food quality assurance, safety, bakery production, supply chain and more. Various locations. Market-rate pay with healthcare and benefits.",
+          "Joina Rugre Bakery. Mabasa aripo ehunhu hwechikafu, kuchengetedza, kugadzira chingwa, supply chain nezvimwe. Nzvimbo dzakasiyana. Mari yemusika nehealthcare nemabenefiti.",
       },
-      { property: "og:title", content: "Careers at Rugre Bakery" },
+      { property: "og:title", content: "Mabasa paRugre Bakery" },
       {
         property: "og:description",
         content:
-          "Open roles across food quality, safety, and operations. Various locations. Market-rate pay with benefits.",
+          "Mabasa aripo ehunhu hwechikafu, kuchengetedza, nekushanda. Nzvimbo dzakasiyana. Mari yemusika nemabenefiti.",
       },
     ],
   }),

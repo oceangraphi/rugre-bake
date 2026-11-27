@@ -1028,16 +1028,16 @@ const sn: typeof en = {
     },
     "artisan-sandwiches": {
       name: "Masandwichi eRugre",
-      blurb: "Nyama yemhando yekare nemuriwo mutsva pabaguette itsva.",
+      blurb: "Nyama yemhando yekagadzirwa nezvinovavirira, nemuriwo mutsva pabaguette.",
     },
     "fresh-pressed-juice": {
       name: "Mutobvu Mutsva",
       blurb:
-        "Ginger yakaotwa cold-pressed, turmeric, citrus nemaepuro emunda wedu akarwimwa zvakanaka.",
+        "Ginger yakaitwa cold-pressed, turmeric, citrus nemaepuro emunda wedu akarwimwa zvakanaka.",
     },
     "teas-coffees": {
-      name: "Tii neKofi",
-      blurb: "Mbambaira dzinotengeswa zvakananga, dzinokangwa mumba muno. Tii yemashizha.",
+      name: "Tii Yakasarudzwa",
+      blurb: "Tii ne Kofi inobva kuvarimi vatinoseenza navo.",
     },
     "garden-salads": {
       name: "Saladhi yeBindu",
@@ -1050,7 +1050,7 @@ const sn: typeof en = {
     },
     "farm-eggs": {
       name: "Mazai ePurazi",
-      blurb: "Mazai ehuku dzinofudza pachena, anounganidzwa nemaoko mangwanani oga oga.",
+      blurb: "Mazai ehuku dzinofamba parefu, anounganidzwa nemaoko mangwanani oga oga.",
     },
     "duck-eggs": {
       name: "Mazai eDhadha",

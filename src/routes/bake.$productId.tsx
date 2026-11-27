@@ -11,8 +11,8 @@ import { translations, productName, productBlurb } from "@/lib/translations";
 export const Route = createFileRoute("/bake/$productId")({
   head: () => ({
     meta: [
-      { title: "The Bake — Rugre Bakery" },
-      { name: "description", content: "Baked fresh this morning." },
+      { title: "Chakabikwa — Rugre Bakery" },
+      { name: "description", content: "Chakabikwa chinonhuta mangwanani ano." },
     ],
   }),
   component: ProductPage,

@@ -7,16 +7,16 @@ import { translations } from "@/lib/translations";
 export const Route = createFileRoute("/terms")({
   head: () => ({
     meta: [
-      { title: "Terms of Service — Rugre Bakery" },
+      { title: "Mitemo yeSevhisi — Rugre Bakery" },
       {
         name: "description",
         content:
-          "The terms under which Rugre Bakery sells products and operates its online ordering, delivery and click & collect services.",
+          "Mitemo yaRugre Bakery inotengesa pazvigadzirwa nekuShandisa odha online, kuendesa neclick & collect.",
       },
-      { property: "og:title", content: "Terms of Service — Rugre Bakery" },
+      { property: "og:title", content: "Mitemo yeSevhisi — Rugre Bakery" },
       {
         property: "og:description",
-        content: "Terms for ordering and using Rugre Bakery services.",
+        content: "Mitemo yekuita odha nekushandisa masevhisi eRugre Bakery.",
       },
     ],
   }),

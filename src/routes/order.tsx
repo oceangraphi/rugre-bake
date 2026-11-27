@@ -10,11 +10,11 @@ import { translations, productName, productBlurb } from "@/lib/translations";
 export const Route = createFileRoute("/order")({
   head: () => ({
     meta: [
-      { title: "Order Online — Rugre Bakery" },
+      { title: "Odha Online — Rugre Bakery" },
       {
         name: "description",
         content:
-          "Order today's bake online. Add items to your basket and check out for click & collect or delivery.",
+          "Odha chakabikwa chanhasi online. Isa zvinhu mubhasikiti uye ubhadhare kuti utore kana kuendeswa.",
       },
     ],
   }),

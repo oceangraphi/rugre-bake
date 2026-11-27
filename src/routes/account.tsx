@@ -12,8 +12,8 @@ import { translations, productNameFromName } from "@/lib/translations";
 export const Route = createFileRoute("/account")({
   head: () => ({
     meta: [
-      { title: "Account — Rugre Bakery" },
-      { name: "description", content: "Sign in to your Rugre account." },
+      { title: "Akaunti — Rugre Bakery" },
+      { name: "description", content: "Pinda muakaunti yako yeRugre." },
     ],
   }),
   component: AccountPage,

@@ -10,16 +10,19 @@ import heroLoaf from "@/assets/hero-loaf.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Rugre — Organic Bakery. Slow fermented. Stone baked." },
+      {
+        title: "Rugre — Bhekari re-Organic. Kuvimbika kwechingwa chedu chinobikwa padombo.",
+      },
       {
         name: "description",
         content:
-          "Heritage sourdough, raw dairy, pastries, sandwiches, fresh juices and small-batch coffee — baked daily in the neighborhood.",
+          "Sourdough yehukasha, mukaka mubisi, mapastry, masandwichi, majusi matsva nekofi yemapura maduku — zvinobikwa zuva nezuva munharaunda.",
       },
-      { property: "og:title", content: "Rugre — Organic Bakery" },
+      { property: "og:title", content: "Rugre — Bhekari re-Organic" },
       {
         property: "og:description",
-        content: "Slow fermented. Stone baked. Order online, click & collect, or local delivery.",
+        content:
+          "Kuvimbiswa zvishomo. Chakabikwa padombo. Odha online, click & collect, kana kuendeswa kumba.",
       },
       { property: "og:image", content: heroLoaf },
       { name: "twitter:image", content: heroLoaf },

@@ -8,17 +8,17 @@ import { translations } from "@/lib/translations";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About — Rugre Bakery | From Farm to Loaf Since 1990" },
+      { title: "Nezvedu — Rugre Bakery | Yakatangira paPurazi kubva 1990." },
       {
         name: "description",
         content:
-          "Rugre began as a farm in Chinhoyi in 1990. Three decades later, we're a bakery feeding neighborhoods — with over 3,000 hands across the supply chain.",
+          "Rugre yakatanga sepurazi muChinhoyi muna 1990. Makumi matatu emakore gare gare, tiri bhekari rinodysa nharaunda — nevanopfuura zviuru zvitatu pachinjaniswa.",
       },
-      { property: "og:title", content: "About Rugre Bakery" },
+      { property: "og:title", content: "NezvaRugre Bakery" },
       {
         property: "og:description",
         content:
-          "From a Chinhoyi farm in 1990 to a bakery employing 3,000+ across the supply chain. Our story, our hands, our bread.",
+          "Kubva kupurazi reChinhoyi muna 1990 kusvika kuvabhekari rinoshandisa vanopfuura zviuru zvitatu. Ngano yedu, maoko edu, chingwa chedu.",
       },
     ],
   }),

@@ -18,8 +18,8 @@ const COLLECTION_POINTS = ["Torwa Road", "Mandara Park", "Kwashava", "Home Deliv
 export const Route = createFileRoute("/cart")({
   head: () => ({
     meta: [
-      { title: "Cart — Rugre Bakery" },
-      { name: "description", content: "Review your order and check out." },
+      { title: "Bhasikiti — Rugre Bakery" },
+      { name: "description", content: "Ongorora odha yako uye ubhadhare." },
     ],
   }),
   component: CartPage,
