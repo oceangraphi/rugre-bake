@@ -200,6 +200,8 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
+export const MIN_ORDER_TOTAL = 20;
+
 export const PRODUCT_BY_NAME = Object.fromEntries(PRODUCTS.map((p) => [p.name, p]));
 export const PRODUCT_BY_ID = Object.fromEntries(PRODUCTS.map((p) => [p.id, p]));
 export const PRODUCT_INDEX = Object.fromEntries(PRODUCTS.map((p, i) => [p.id, i]));

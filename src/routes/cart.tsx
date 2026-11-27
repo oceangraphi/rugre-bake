@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { useCart, getProduct } from "@/lib/cart";
 import { useAuth } from "@/lib/auth";
 import { AuthForm } from "@/components/AuthForm";
+import { MIN_ORDER_TOTAL } from "@/lib/products";
 import { formatCardNumber, formatExpiry, luhnOk, expiryOk, cvcOk, cardBrand } from "@/lib/card";
 import { ApplePayIcon, GooglePayIcon } from "@/components/PaymentIcons";
 import { FarmCaptcha } from "@/components/FarmCaptcha";
@@ -65,6 +66,7 @@ function CartPage() {
 
   const deliveryFee = subtotal > 0 ? 3.0 : 0;
   const total = subtotal + deliveryFee;
+  const belowMin = subtotal < MIN_ORDER_TOTAL;
   const savedCardUsable = useSavedCard && !!account?.card;
   const paymentLabel =
     payMethod === "applePay" ? "Apple Pay" : payMethod === "googlePay" ? "Google Pay" : "Card";
@@ -141,7 +143,7 @@ function CartPage() {
 
   const onCheckout = (e: React.FormEvent) => {
     e.preventDefault();
-    if (items.length === 0) return;
+    if (items.length === 0 || belowMin) return;
     setPayMethod("card");
     // Dev card validation — the card data is checked locally and never
     // sent to the server or charged. A saved account card needs no entry.
@@ -159,6 +161,7 @@ function CartPage() {
   // Dummy wallet pay — no real wallet or charge; confirming the fake sheet
   // runs the same order pipeline (captcha + email) as card checkout.
   const onWalletPay = (method: "applePay" | "googlePay") => {
+    if (belowMin) return;
     if (
       !form.name.trim() ||
       !form.email.trim() ||
@@ -348,10 +351,29 @@ function CartPage() {
                     <span className="font-bold">Total</span>
                     <span className="font-bold">{formatPrice(total)}</span>
                   </div>
+                  {belowMin && (
+                    <p className="text-[10px] text-muted-foreground">
+                      {formatPrice(MIN_ORDER_TOTAL - subtotal)} away from the{" "}
+                      {formatPrice(MIN_ORDER_TOTAL)} minimum order
+                    </p>
+                  )}
                 </div>
 
-                {/* Checkout requires an account — sign in or create one here */}
-                {!account ? (
+                {/* Minimum order, then account required before checkout */}
+                {belowMin ? (
+                  <div className="space-y-5 border-t border-border pt-6">
+                    <p className="text-sm text-muted-foreground">
+                      Minimum order is {formatPrice(MIN_ORDER_TOTAL)} — add{" "}
+                      {formatPrice(MIN_ORDER_TOTAL - subtotal)} more to check out.
+                    </p>
+                    <Link
+                      to="/order"
+                      className="inline-flex items-center gap-3 bg-foreground text-background px-6 py-3 text-[10px] font-bold uppercase tracking-[0.22em] hover:bg-foreground/85 transition-colors"
+                    >
+                      Add more items →
+                    </Link>
+                  </div>
+                ) : !account ? (
                   <div className="space-y-5 border-t border-border pt-6">
                     <p className="text-sm text-muted-foreground">
                       Sign in or create an account to place your order. Quick and free — it saves
