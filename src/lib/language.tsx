@@ -17,6 +17,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    const storedLanguage = window.localStorage.getItem("rugre-language");
+    if (storedLanguage === "en" || storedLanguage === "sn") {
+      setLanguage(storedLanguage);
+    }
     setReady(true);
   }, []);
 
