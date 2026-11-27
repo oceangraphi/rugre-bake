@@ -995,7 +995,7 @@ const sn: typeof en = {
     },
     "wood-fired-pizza": {
       name: "Pizza yeHuni",
-      blurb: "Goko remapizza, zvirimumi zvepuraizi, yakabikwa pamoto wehuni. Chishanu manheru.",
+      blurb: "Pizza yeHuni ine miriwo ye-Organic.",
     },
     "sugar-free-granola": {
       name: "Granola Isina Shuga",
